@@ -10,9 +10,10 @@
 
 ```text
 jlpt-n5-trainer/
-├── index.html                 # 100% 單檔離線 HTML 模版（GitHub Pages 入口，含 UI、測驗引擎、內建詞庫與語音橋接層）
+├── index.html                 # 100% 單檔離線 HTML 模版（GitHub Pages 入口，含五十音、生字、文法、測驗與語音比對）
 ├── .nojekyll                  # 讓 GitHub Pages 直接提供靜態 HTML
 ├── data/
+│   ├── n5_kana.json           # 五十音表（清音 46・濁音/半濁音 25・拗音 33，含平/片假名與發音提示）
 │   ├── n5_vocab.json          # N5 生字表（目前 68 個核心字，可擴充至 ~800 字）
 │   └── n5_grammar.json        # N5 核心句式文法（目前 15 條，含填空題與重組題）
 └── README.md                  # 本說明文件

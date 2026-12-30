@@ -513,6 +513,124 @@
       }
       .sim-row .btn { width: 100%; min-height: 40px; }
     }
+
+    /* ===================================================================== */
+    /* KANA (GOJUON / DAKUON / YOON) STYLES                                  */
+    /* ===================================================================== */
+    .kana-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .kana-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kana-glyph-box {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kana-main-char {
+      font-size: clamp(40px, 11vw, 56px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .kana-alt-char {
+      font-size: clamp(28px, 7.5vw, 38px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+    .kana-romaji-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .kana-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .kana-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kana-col-head {
+      text-align: center;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .kana-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 4px;
+      min-height: 70px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+    .kana-cell:hover { border-color: var(--primary); }
+    .kana-cell:active { transform: scale(0.97); }
+    .kana-cell.active {
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .kana-cell.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .kana-cell-primary {
+      font-size: clamp(19px, 5vw, 24px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .kana-cell-secondary {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    .kana-cell-romaji {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    @media (max-width: 640px) {
+      .kana-cell { min-height: 64px; padding: 7px 2px; border-radius: 9px; }
+      .kana-grid-5 { gap: 5px; }
+      .kana-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .kana-controls #btn-kana-asr {
+        grid-column: 1 / -1;
+        min-height: 44px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -523,7 +641,7 @@
           <span class="badge-n5">JLPT N5</span>
           <h1>日文學習與雙向測驗模版</h1>
         </div>
-        <p class="subtitle">100% 單檔離線 HTML · 生字詞卡・句式文法・雙向默寫測驗・預留桌面版 SAPI / ASR 語音接口</p>
+        <p class="subtitle">100% 單檔離線 HTML · 五十音・生字詞卡・句式文法・雙向測驗・TTS / ASR 發音比對</p>
       </div>
       <div class="header-stats">
         <span class="pill">已掌握 <strong id="stat-mastered">0 / 0</strong></span>
@@ -537,15 +655,88 @@
     </header>
 
     <nav class="tabs" aria-label="功能選單">
-      <button type="button" class="nav-tab active" data-tab="vocab" onclick="switchTab('vocab')">學習生字</button>
+      <button type="button" class="nav-tab active" data-tab="kana" onclick="switchTab('kana')">五十音</button>
+      <button type="button" class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">學習生字</button>
       <button type="button" class="nav-tab" data-tab="grammar" onclick="switchTab('grammar')">句式文法</button>
       <button type="button" class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">雙向測驗</button>
       <button type="button" class="nav-tab" data-tab="speech" onclick="switchTab('speech')">發音測試 (TTS/ASR)</button>
       <button type="button" class="nav-tab" data-tab="data" onclick="switchTab('data')">詞庫與桌面版接口</button>
     </nav>
 
+    <!-- TAB 0: GOJUON / KANA -->
+    <section id="tab-kana" class="tab-panel stack">
+      <!-- Kana Controls -->
+      <div class="panel stack" style="gap:10px;">
+        <div class="row-between">
+          <div class="row" style="gap:6px;">
+            <button type="button" id="kana-grp-seion" class="btn btn-sm btn-primary" onclick="setKanaGroup('seion')">清音 (46)</button>
+            <button type="button" id="kana-grp-dakuon" class="btn btn-sm" onclick="setKanaGroup('dakuon')">濁音・半濁音 (25)</button>
+            <button type="button" id="kana-grp-yoon" class="btn btn-sm" onclick="setKanaGroup('yoon')">拗音 (33)</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="startKanaQuickQuiz()">五十音測驗 →</button>
+        </div>
+
+        <div class="row-between" style="padding-top:8px; border-top:1px solid var(--border);">
+          <div class="row" style="gap:4px;">
+            <button type="button" id="kana-disp-both" class="btn btn-sm btn-primary" onclick="setKanaDisplay('both')">平＋片</button>
+            <button type="button" id="kana-disp-hira" class="btn btn-sm" onclick="setKanaDisplay('hira')">平假名</button>
+            <button type="button" id="kana-disp-kata" class="btn btn-sm" onclick="setKanaDisplay('kata')">片假名</button>
+          </div>
+          <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+            <input id="kana-auto-speak" type="checkbox" checked /> 點格子即時電腦發音
+          </label>
+        </div>
+      </div>
+
+      <!-- Selected Kana Practice & ASR Comparison Card -->
+      <div id="kana-practice-card" class="panel kana-hero">
+        <div class="kana-hero-top">
+          <div class="kana-glyph-box">
+            <span id="kana-hero-hira" class="kana-main-char">あ</span>
+            <span id="kana-hero-kata" class="kana-alt-char">ア</span>
+            <span id="kana-hero-romaji" class="kana-romaji-badge">a</span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <span id="kana-hero-group" class="tag">清音 · あ行</span>
+            <button type="button" class="btn btn-sm" onclick="pickRandomKana()">隨機抽字 ↻</button>
+          </div>
+        </div>
+
+        <div id="kana-hero-meta" class="muted" style="font-size:13px;"></div>
+
+        <div class="row kana-controls">
+          <button type="button" class="btn" onclick="speakSelectedKana(1.0)">▶ 電腦發音</button>
+          <button type="button" class="btn" onclick="speakSelectedKana(0.7)">慢速 0.7x</button>
+          <button id="btn-kana-asr" type="button" class="btn btn-primary" onclick="toggleKanaASR()">● 聽我發音比對 (ASR)</button>
+        </div>
+
+        <div class="example-box" style="max-width:none; margin:0;">
+          <div class="row-between" style="font-size:12px; margin-bottom:6px;">
+            <strong class="muted">五十音發音比對結果</strong>
+            <span id="kana-asr-status" class="muted">點擊上方按鈕或直接點下方音表練習</span>
+          </div>
+          <div id="kana-asr-result" class="muted" style="font-size:13px;">
+            按「聽我發音比對」讀出呢個音（或讀範例詞），系統會自動兼容日文同音漢字比對發音準確度。
+          </div>
+          <div class="row sim-row" style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+            <input id="kana-asr-sim" type="text" class="sim-input" placeholder="無咪高峰時可輸入假名或羅馬音測試比對..." />
+            <button type="button" class="btn btn-sm" onclick="evaluateSimulatedKanaASR()">測試比對</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kana Chart Grid -->
+      <div class="panel stack" style="gap:10px;">
+        <div class="row-between">
+          <strong id="kana-chart-title" style="font-size:13px;">清音（五十音圖）</strong>
+          <span class="muted" style="font-size:12px;">點擊任何一格即可發音與跟讀</span>
+        </div>
+        <div id="kana-chart-grid"></div>
+      </div>
+    </section>
+
     <!-- TAB 1: VOCAB -->
-    <section id="tab-vocab" class="tab-panel stack">
+    <section id="tab-vocab" class="tab-panel hidden stack">
       <div class="panel row-between">
         <div class="row vocab-filter-group">
           <select id="vocab-category" onchange="onVocabFilterChange()"></select>
@@ -649,10 +840,29 @@
           <div class="field">
             <label for="quiz-type">測驗類型</label>
             <select id="quiz-type" onchange="syncQuizSetupOptions()">
-              <option value="vocab">生字測驗（單詞）</option>
+              <option value="kana">五十音測驗（平假名・片假名・濁音・拗音）</option>
+              <option value="vocab" selected>生字測驗（單詞）</option>
               <option value="grammar-fill">句式文法填空（助詞／變形）</option>
               <option value="sentence-scramble">句式重組（排列成正確日文句）</option>
               <option value="mixed">綜合混合測驗（生字＋文法）</option>
+            </select>
+          </div>
+          <div class="field hidden" id="quiz-kana-group-wrap">
+            <label for="quiz-kana-group">五十音範圍</label>
+            <select id="quiz-kana-group">
+              <option value="seion">清音 (46 音)</option>
+              <option value="dakuon">濁音・半濁音 (25 音)</option>
+              <option value="yoon">拗音 (33 音)</option>
+              <option value="all">全部假名 (104 音)</option>
+            </select>
+          </div>
+          <div class="field hidden" id="quiz-kana-mode-wrap">
+            <label for="quiz-kana-mode">五十音題型</label>
+            <select id="quiz-kana-mode">
+              <option value="mix">混合（讀音・平⇄片・聽音）</option>
+              <option value="kana2romaji">睇假名 → 寫／揀羅馬音</option>
+              <option value="hira2kata">平假名 ⇄ 片假名 互轉</option>
+              <option value="audio2kana">聽電腦發音 → 揀假名</option>
             </select>
           </div>
           <div class="field" id="quiz-dir-wrap">
@@ -743,11 +953,12 @@
 
       <div class="panel stack">
         <div class="row-between">
-          <div class="row">
+          <div class="row" style="gap:6px;">
+            <button type="button" id="sp-src-kana" class="btn btn-sm" onclick="setSpeechSource('kana')">五十音跟讀</button>
             <button type="button" id="sp-src-vocab" class="btn btn-sm btn-primary" onclick="setSpeechSource('vocab')">生字跟讀</button>
             <button type="button" id="sp-src-sentence" class="btn btn-sm" onclick="setSpeechSource('sentence')">句式例句跟讀</button>
           </div>
-          <button type="button" class="btn btn-sm" onclick="pickRandomSpeechPrompt()">換下一句 ↻</button>
+          <button type="button" class="btn btn-sm" onclick="pickRandomSpeechPrompt()">換下一題 ↻</button>
         </div>
 
         <div id="speech-prompt-card" class="example-box" style="max-width:none; margin:0; text-align:center; padding:20px 14px;"></div>
@@ -821,6 +1032,167 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 0. GOJUON / KANA DATA BANK (清音 46 · 濁音/半濁音 25 · 拗音 33)
+    // =========================================================================
+    const DEFAULT_KANA = [
+      // 清音（46音）
+      { id: "k_a", group: "seion", row: "あ行", col: 0, h: "あ", k: "ア", r: "a", tip: "口自然張大發「啊」音", wordJp: "雨", wordKana: "あめ", wordZh: "雨" },
+      { id: "k_i", group: "seion", row: "あ行", col: 1, h: "い", k: "イ", r: "i", tip: "嘴角向兩側輕拉發「衣」音", wordJp: "犬", wordKana: "いぬ", wordZh: "狗" },
+      { id: "k_u", group: "seion", row: "あ行", col: 2, h: "う", k: "ウ", r: "u", tip: "雙唇放鬆微收（唔好嘟嘴），輕發 u", wordJp: "海", wordKana: "うみ", wordZh: "海" },
+      { id: "k_e", group: "seion", row: "あ行", col: 3, h: "え", k: "エ", r: "e", tip: "似廣東話「誒」短音", wordJp: "駅", wordKana: "えき", wordZh: "車站" },
+      { id: "k_o", group: "seion", row: "あ行", col: 4, h: "お", k: "オ", r: "o", tip: "嘴唇微圓發「柯/哦」音", wordJp: "お茶", wordKana: "おちゃ", wordZh: "茶" },
+
+      { id: "k_ka", group: "seion", row: "か行", col: 0, h: "か", k: "カ", r: "ka", tip: "清音 k + a", wordJp: "傘", wordKana: "かさ", wordZh: "雨傘" },
+      { id: "k_ki", group: "seion", row: "か行", col: 1, h: "き", k: "キ", r: "ki", tip: "清音 k + i", wordJp: "木", wordKana: "き", wordZh: "樹" },
+      { id: "k_ku", group: "seion", row: "か行", col: 2, h: "く", k: "ク", r: "ku", tip: "清音 k + u（嘴唇唔嘟）", wordJp: "靴", wordKana: "くつ", wordZh: "鞋" },
+      { id: "k_ke", group: "seion", row: "か行", col: 3, h: "け", k: "ケ", r: "ke", tip: "清音 k + e", wordJp: "今朝", wordKana: "けさ", wordZh: "今朝" },
+      { id: "k_ko", group: "seion", row: "か行", col: 4, h: "こ", k: "コ", r: "ko", tip: "清音 k + o", wordJp: "子供", wordKana: "こども", wordZh: "小朋友" },
+
+      { id: "k_sa", group: "seion", row: "さ行", col: 0, h: "さ", k: "サ", r: "sa", tip: "清音 s + a", wordJp: "魚", wordKana: "さかな", wordZh: "魚" },
+      { id: "k_shi", group: "seion", row: "さ行", col: 1, h: "し", k: "シ", r: "shi", altR: ["si"], tip: "唔係英文 sh 捲舌，似輕柔「詩/西」", wordJp: "塩", wordKana: "しお", wordZh: "鹽" },
+      { id: "k_su", group: "seion", row: "さ行", col: 2, h: "す", k: "ス", r: "su", tip: "舌尖輕靠齒背發 s + u", wordJp: "寿司", wordKana: "すし", wordZh: "壽司" },
+      { id: "k_se", group: "seion", row: "さ行", col: 3, h: "せ", k: "セ", r: "se", tip: "清音 s + e", wordJp: "先生", wordKana: "せんせい", wordZh: "老師" },
+      { id: "k_so", group: "seion", row: "さ行", col: 4, h: "そ", k: "ソ", r: "so", tip: "清音 s + o", wordJp: "空", wordKana: "そら", wordZh: "天空" },
+
+      { id: "k_ta", group: "seion", row: "た行", col: 0, h: "た", k: "タ", r: "ta", tip: "清音 t + a", wordJp: "食べる", wordKana: "たべる", wordZh: "食" },
+      { id: "k_chi", group: "seion", row: "た行", col: 1, h: "ち", k: "チ", r: "chi", altR: ["ti"], tip: "似「七/欺」但較輕", wordJp: "地図", wordKana: "ちず", wordZh: "地圖" },
+      { id: "k_tsu", group: "seion", row: "た行", col: 2, h: "つ", k: "ツ", r: "tsu", altR: ["tu"], tip: "似「次」輕送氣＋u，唔好讀成 tu", wordJp: "机", wordKana: "つくえ", wordZh: "書枱" },
+      { id: "k_te", group: "seion", row: "た行", col: 3, h: "て", k: "テ", r: "te", tip: "清音 t + e", wordJp: "手", wordKana: "て", wordZh: "手" },
+      { id: "k_to", group: "seion", row: "た行", col: 4, h: "と", k: "ト", r: "to", tip: "清音 t + o", wordJp: "友達", wordKana: "ともだち", wordZh: "朋友" },
+
+      { id: "k_na", group: "seion", row: "な行", col: 0, h: "な", k: "ナ", r: "na", tip: "鼻音 n + a（留意唔好讀成 l）", wordJp: "名前", wordKana: "なまえ", wordZh: "名字" },
+      { id: "k_ni", group: "seion", row: "な行", col: 1, h: "に", k: "ニ", r: "ni", tip: "鼻音 n + i", wordJp: "日本", wordKana: "にほん", wordZh: "日本" },
+      { id: "k_nu", group: "seion", row: "な行", col: 2, h: "ぬ", k: "ヌ", r: "nu", tip: "鼻音 n + u", wordJp: "布", wordKana: "ぬの", wordZh: "布" },
+      { id: "k_ne", group: "seion", row: "な行", col: 3, h: "ね", k: "ネ", r: "ne", tip: "鼻音 n + e", wordJp: "猫", wordKana: "ねこ", wordZh: "貓" },
+      { id: "k_no", group: "seion", row: "な行", col: 4, h: "の", k: "ノ", r: "no", tip: "鼻音 n + o", wordJp: "飲む", wordKana: "のむ", wordZh: "飲" },
+
+      { id: "k_ha", group: "seion", row: "は行", col: 0, h: "は", k: "ハ", r: "ha", tip: "清音 h + a（作助詞時讀 wa）", wordJp: "花", wordKana: "はな", wordZh: "花" },
+      { id: "k_hi", group: "seion", row: "は行", col: 1, h: "ひ", k: "ヒ", r: "hi", tip: "清音 h + i", wordJp: "人", wordKana: "ひと", wordZh: "人" },
+      { id: "k_fu", group: "seion", row: "は行", col: 2, h: "ふ", k: "フ", r: "fu", altR: ["hu"], tip: "上下唇輕輕吹氣（唔咬下唇），介乎 h 與 f 之間", wordJp: "冬", wordKana: "ふゆ", wordZh: "冬天" },
+      { id: "k_he", group: "seion", row: "は行", col: 3, h: "へ", k: "ヘ", r: "he", tip: "清音 h + e（作助詞時讀 e）", wordJp: "部屋", wordKana: "へや", wordZh: "房間" },
+      { id: "k_ho", group: "seion", row: "は行", col: 4, h: "ほ", k: "ホ", r: "ho", tip: "清音 h + o", wordJp: "本", wordKana: "ほん", wordZh: "書" },
+
+      { id: "k_ma", group: "seion", row: "ま行", col: 0, h: "ま", k: "マ", r: "ma", tip: "雙唇鼻音 m + a", wordJp: "町", wordKana: "まち", wordZh: "小鎮" },
+      { id: "k_mi", group: "seion", row: "ま行", col: 1, h: "み", k: "ミ", r: "mi", tip: "m + i", wordJp: "水", wordKana: "みず", wordZh: "水" },
+      { id: "k_mu", group: "seion", row: "ま行", col: 2, h: "む", k: "ム", r: "mu", tip: "m + u", wordJp: "虫", wordKana: "むし", wordZh: "昆蟲" },
+      { id: "k_me", group: "seion", row: "ま行", col: 3, h: "め", k: "メ", r: "me", tip: "m + e", wordJp: "目", wordKana: "め", wordZh: "眼睛" },
+      { id: "k_mo", group: "seion", row: "ま行", col: 4, h: "も", k: "モ", r: "mo", tip: "m + o", wordJp: "森", wordKana: "もり", wordZh: "森林" },
+
+      { id: "k_ya", group: "seion", row: "や行", col: 0, h: "や", k: "ヤ", r: "ya", tip: "半母音 y + a", wordJp: "山", wordKana: "やま", wordZh: "山" },
+      { id: "k_yu", group: "seion", row: "や行", col: 2, h: "ゆ", k: "ユ", r: "yu", tip: "半母音 y + u", wordJp: "雪", wordKana: "ゆき", wordZh: "雪" },
+      { id: "k_yo", group: "seion", row: "や行", col: 4, h: "よ", k: "ヨ", r: "yo", tip: "半母音 y + o", wordJp: "夜", wordKana: "よる", wordZh: "夜晚" },
+
+      { id: "k_ra", group: "seion", row: "ら行", col: 0, h: "ら", k: "ラ", r: "ra", tip: "舌尖輕彈上齒齦（介乎 l 與 r 之間）", wordJp: "来年", wordKana: "らいねん", wordZh: "下年" },
+      { id: "k_ri", group: "seion", row: "ら行", col: 1, h: "り", k: "リ", r: "ri", tip: "彈舌輕音 r/l + i", wordJp: "りんご", wordKana: "りんご", wordZh: "蘋果" },
+      { id: "k_ru", group: "seion", row: "ら行", col: 2, h: "る", k: "ル", r: "ru", tip: "彈舌輕音 r/l + u", wordJp: "留守", wordKana: "るす", wordZh: "唔喺屋企" },
+      { id: "k_re", group: "seion", row: "ら行", col: 3, h: "れ", k: "レ", r: "re", tip: "彈舌輕音 r/l + e", wordJp: "練習", wordKana: "れんしゅう", wordZh: "練習" },
+      { id: "k_ro", group: "seion", row: "ら行", col: 4, h: "ろ", k: "ロ", r: "ro", tip: "彈舌輕音 r/l + o", wordJp: "六", wordKana: "ろく", wordZh: "六" },
+
+      { id: "k_wa", group: "seion", row: "わ行", col: 0, h: "わ", k: "ワ", r: "wa", tip: "w + a", wordJp: "私", wordKana: "わたし", wordZh: "我" },
+      { id: "k_wo", group: "seion", row: "わ行", col: 4, h: "を", k: "ヲ", r: "wo", altR: ["o"], tip: "現代日語讀音同「お (o)」，主要用作受詞助詞", wordJp: "水を飲む", wordKana: "みずをのむ", wordZh: "飲水" },
+      { id: "k_n", group: "seion", row: "撥音", col: 0, h: "ん", k: "ン", r: "n", altR: ["nn"], tip: "鼻音，佔一拍，唔會出現喺詞首", wordJp: "本", wordKana: "ほん", wordZh: "書" },
+
+      // 濁音・半濁音（25音）
+      { id: "k_ga", group: "dakuon", row: "が行（濁音）", col: 0, h: "が", k: "ガ", r: "ga", tip: "か加兩點，聲帶震動發 g + a", wordJp: "学校", wordKana: "がっこう", wordZh: "學校" },
+      { id: "k_gi", group: "dakuon", row: "が行（濁音）", col: 1, h: "ぎ", k: "ギ", r: "gi", tip: "聲帶震動發 g + i", wordJp: "銀行", wordKana: "ぎんこう", wordZh: "銀行" },
+      { id: "k_gu", group: "dakuon", row: "が行（濁音）", col: 2, h: "ぐ", k: "グ", r: "gu", tip: "聲帶震動發 g + u", wordJp: "ぐらい", wordKana: "ぐらい", wordZh: "大約" },
+      { id: "k_ge", group: "dakuon", row: "が行（濁音）", col: 3, h: "げ", k: "ゲ", r: "ge", tip: "聲帶震動發 g + e", wordJp: "元気", wordKana: "げんき", wordZh: "精神、健康" },
+      { id: "k_go", group: "dakuon", row: "が行（濁音）", col: 4, h: "ご", k: "ゴ", r: "go", tip: "聲帶震動發 g + o", wordJp: "ご飯", wordKana: "ごはん", wordZh: "飯" },
+
+      { id: "k_za", group: "dakuon", row: "ざ行（濁音）", col: 0, h: "ざ", k: "ザ", r: "za", tip: "さ加兩點，濁音 z + a", wordJp: "雑誌", wordKana: "ざっし", wordZh: "雜誌" },
+      { id: "k_ji", group: "dakuon", row: "ざ行（濁音）", col: 1, h: "じ", k: "ジ", r: "ji", altR: ["zi"], tip: "濁音 ji（同 ぢ 同音）", wordJp: "時間", wordKana: "じかん", wordZh: "時間" },
+      { id: "k_zu", group: "dakuon", row: "ざ行（濁音）", col: 2, h: "ず", k: "ズ", r: "zu", tip: "濁音 zu（同 づ 同音）", wordJp: "地図", wordKana: "ちず", wordZh: "地圖" },
+      { id: "k_ze", group: "dakuon", row: "ざ行（濁音）", col: 3, h: "ぜ", k: "ゼ", r: "ze", tip: "濁音 z + e", wordJp: "全部", wordKana: "ぜんぶ", wordZh: "全部" },
+      { id: "k_zo", group: "dakuon", row: "ざ行（濁音）", col: 4, h: "ぞ", k: "ゾ", r: "zo", tip: "濁音 z + o", wordJp: "家族", wordKana: "かぞく", wordZh: "家人" },
+
+      { id: "k_da", group: "dakuon", row: "だ行（濁音）", col: 0, h: "だ", k: "ダ", r: "da", tip: "た加兩點，濁音 d + a", wordJp: "大学", wordKana: "だいがく", wordZh: "大學" },
+      { id: "k_di", group: "dakuon", row: "だ行（濁音）", col: 1, h: "ぢ", k: "ヂ", r: "ji", altR: ["di", "ji"], tip: "現代讀音同「じ (ji)」，鍵盤輸入打 di", wordJp: "鼻血", wordKana: "はなぢ", wordZh: "流鼻血" },
+      { id: "k_du", group: "dakuon", row: "だ行（濁音）", col: 2, h: "づ", k: "ヅ", r: "zu", altR: ["du", "zu"], tip: "現代讀音同「ず (zu)」，鍵盤輸入打 du", wordJp: "続く", wordKana: "つづく", wordZh: "繼續" },
+      { id: "k_de", group: "dakuon", row: "だ行（濁音）", col: 3, h: "で", k: "デ", r: "de", tip: "濁音 d + e", wordJp: "電車", wordKana: "でんしゃ", wordZh: "電車" },
+      { id: "k_do", group: "dakuon", row: "だ行（濁音）", col: 4, h: "ど", k: "ド", r: "do", tip: "濁音 d + o", wordJp: "どこ", wordKana: "どこ", wordZh: "邊度" },
+
+      { id: "k_ba", group: "dakuon", row: "ば行（濁音）", col: 0, h: "ば", k: "バ", r: "ba", tip: "は加兩點，雙唇濁音 b + a", wordJp: "バス", wordKana: "バス", wordZh: "巴士" },
+      { id: "k_bi", group: "dakuon", row: "ば行（濁音）", col: 1, h: "び", k: "ビ", r: "bi", tip: "b + i", wordJp: "病院", wordKana: "びょういん", wordZh: "醫院" },
+      { id: "k_bu", group: "dakuon", row: "ば行（濁音）", col: 2, h: "ぶ", k: "ブ", r: "bu", tip: "b + u", wordJp: "豚肉", wordKana: "ぶたにく", wordZh: "豬肉" },
+      { id: "k_be", group: "dakuon", row: "ば行（濁音）", col: 3, h: "べ", k: "ベ", r: "be", tip: "b + e", wordJp: "勉強", wordKana: "べんきょう", wordZh: "學習" },
+      { id: "k_bo", group: "dakuon", row: "ば行（濁音）", col: 4, h: "ぼ", k: "ボ", r: "bo", tip: "b + o", wordJp: "帽子", wordKana: "ぼうし", wordZh: "帽" },
+
+      { id: "k_pa", group: "dakuon", row: "ぱ行（半濁音）", col: 0, h: "ぱ", k: "パ", r: "pa", tip: "は加圓圈，雙唇清爆破音 p + a", wordJp: "パン", wordKana: "パン", wordZh: "麵包" },
+      { id: "k_pi", group: "dakuon", row: "ぱ行（半濁音）", col: 1, h: "ぴ", k: "ピ", r: "pi", tip: "半濁音 p + i", wordJp: "鉛筆", wordKana: "えんぴつ", wordZh: "鉛筆" },
+      { id: "k_pu", group: "dakuon", row: "ぱ行（半濁音）", col: 2, h: "ぷ", k: "プ", r: "pu", tip: "半濁音 p + u", wordJp: "切符", wordKana: "きっぷ", wordZh: "車飛" },
+      { id: "k_pe", group: "dakuon", row: "ぱ行（半濁音）", col: 3, h: "ぺ", k: "ペ", r: "pe", tip: "半濁音 p + e", wordJp: "ペン", wordKana: "ペン", wordZh: "原子筆" },
+      { id: "k_po", group: "dakuon", row: "ぱ行（半濁音）", col: 4, h: "ぽ", k: "ポ", r: "po", tip: "半濁音 p + o", wordJp: "散歩", wordKana: "さんぽ", wordZh: "散步" },
+
+      // 拗音（33音）
+      { id: "k_kya", group: "yoon", row: "きゃ行", col: 0, h: "きゃ", k: "キャ", r: "kya", tip: "き＋小ゃ連成一拍", wordJp: "お客さん", wordKana: "おきゃくさん", wordZh: "客人" },
+      { id: "k_kyu", group: "yoon", row: "きゃ行", col: 1, h: "きゅ", k: "キュ", r: "kyu", tip: "き＋小ゅ連成一拍", wordJp: "九", wordKana: "きゅう", wordZh: "九" },
+      { id: "k_kyo", group: "yoon", row: "きゃ行", col: 2, h: "きょ", k: "キョ", r: "kyo", tip: "き＋小ょ連成一拍", wordJp: "今日", wordKana: "きょう", wordZh: "今日" },
+
+      { id: "k_sha", group: "yoon", row: "しゃ行", col: 0, h: "しゃ", k: "シャ", r: "sha", altR: ["sya"], tip: "し＋小ゃ連成一拍", wordJp: "写真", wordKana: "しゃしん", wordZh: "相片" },
+      { id: "k_shu", group: "yoon", row: "しゃ行", col: 1, h: "しゅ", k: "シュ", r: "shu", altR: ["syu"], tip: "し＋小ゅ連成一拍", wordJp: "趣味", wordKana: "しゅみ", wordZh: "興趣" },
+      { id: "k_sho", group: "yoon", row: "しゃ行", col: 2, h: "しょ", k: "ショ", r: "sho", altR: ["syo"], tip: "し＋小ょ連成一拍", wordJp: "一緒", wordKana: "いっしょ", wordZh: "一齊" },
+
+      { id: "k_cha", group: "yoon", row: "ちゃ行", col: 0, h: "ちゃ", k: "チャ", r: "cha", altR: ["tya"], tip: "ち＋小ゃ連成一拍", wordJp: "お茶", wordKana: "おちゃ", wordZh: "茶" },
+      { id: "k_chu", group: "yoon", row: "ちゃ行", col: 1, h: "ちゅ", k: "チュ", r: "chu", altR: ["tyu"], tip: "ち＋小ゅ連成一拍", wordJp: "中国", wordKana: "ちゅうごく", wordZh: "中國" },
+      { id: "k_cho", group: "yoon", row: "ちゃ行", col: 2, h: "ちょ", k: "チョ", r: "cho", altR: ["tyo"], tip: "ち＋小ょ連成一拍", wordJp: "ちょっと", wordKana: "ちょっと", wordZh: "少少／一陣" },
+
+      { id: "k_nya", group: "yoon", row: "にゃ行", col: 0, h: "にゃ", k: "ニャ", r: "nya", tip: "に＋小ゃ連成一拍", wordJp: "にゃあ", wordKana: "にゃあ", wordZh: "喵（貓叫）" },
+      { id: "k_nyu", group: "yoon", row: "にゃ行", col: 1, h: "にゅ", k: "ニュ", r: "nyu", tip: "に＋小ゅ連成一拍", wordJp: "牛乳", wordKana: "ぎゅうにゅう", wordZh: "牛奶" },
+      { id: "k_nyo", group: "yoon", row: "にゃ行", col: 2, h: "にょ", k: "ニョ", r: "nyo", tip: "に＋小ょ連成一拍", wordJp: "にょろにょろ", wordKana: "にょろにょろ", wordZh: "彎彎曲曲" },
+
+      { id: "k_hya", group: "yoon", row: "ひゃ行", col: 0, h: "ひゃ", k: "ヒャ", r: "hya", tip: "ひ＋小ゃ連成一拍", wordJp: "百", wordKana: "ひゃく", wordZh: "一百" },
+      { id: "k_hyu", group: "yoon", row: "ひゃ行", col: 1, h: "ひゅ", k: "ヒュ", r: "hyu", tip: "ひ＋小ゅ連成一拍", wordJp: "ひゅっと", wordKana: "ひゅっと", wordZh: "呼一聲" },
+      { id: "k_hyo", group: "yoon", row: "ひゃ行", col: 2, h: "ひょ", k: "ヒョ", r: "hyo", tip: "ひ＋小ょ連成一拍", wordJp: "発表", wordKana: "はっぴょう", wordZh: "發表" },
+
+      { id: "k_mya", group: "yoon", row: "みゃ行", col: 0, h: "みゃ", k: "ミャ", r: "mya", tip: "み＋小ゃ連成一拍", wordJp: "脈", wordKana: "みゃく", wordZh: "脈搏" },
+      { id: "k_myu", group: "yoon", row: "みゃ行", col: 1, h: "みゅ", k: "ミュ", r: "myu", tip: "み＋小ゅ連成一拍", wordJp: "ミュージック", wordKana: "ミュージック", wordZh: "音樂" },
+      { id: "k_myo", group: "yoon", row: "みゃ行", col: 2, h: "みょ", k: "ミョ", r: "myo", tip: "み＋小ょ連成一拍", wordJp: "名字", wordKana: "みょうじ", wordZh: "姓氏" },
+
+      { id: "k_rya", group: "yoon", row: "りゃ行", col: 0, h: "りゃ", k: "リャ", r: "rya", tip: "り＋小ゃ連成一拍", wordJp: "略語", wordKana: "りゃくご", wordZh: "縮寫" },
+      { id: "k_ryu", group: "yoon", row: "りゃ行", col: 1, h: "りゅ", k: "リュ", r: "ryu", tip: "り＋小ゅ連成一拍", wordJp: "留学生", wordKana: "りゅうがくせい", wordZh: "留學生" },
+      { id: "k_ryo", group: "yoon", row: "りゃ行", col: 2, h: "りょ", k: "リョ", r: "ryo", tip: "り＋小ょ連成一拍", wordJp: "旅行", wordKana: "りょこう", wordZh: "旅行" },
+
+      { id: "k_gya", group: "yoon", row: "ぎゃ行", col: 0, h: "ぎゃ", k: "ギャ", r: "gya", tip: "ぎ＋小ゃ連成一拍", wordJp: "逆", wordKana: "ぎゃく", wordZh: "相反" },
+      { id: "k_gyu", group: "yoon", row: "ぎゃ行", col: 1, h: "ぎゅ", k: "ギュ", r: "gyu", tip: "ぎ＋小ゅ連成一拍", wordJp: "牛肉", wordKana: "ぎゅうにく", wordZh: "牛肉" },
+      { id: "k_gyo", group: "yoon", row: "ぎゃ行", col: 2, h: "ぎょ", k: "ギョ", r: "gyo", tip: "ぎ＋小ょ連成一拍", wordJp: "授業", wordKana: "じゅぎょう", wordZh: "上堂" },
+
+      { id: "k_ja", group: "yoon", row: "じゃ行", col: 0, h: "じゃ", k: "ジャ", r: "ja", altR: ["jya"], tip: "じ＋小ゃ連成一拍", wordJp: "じゃあね", wordKana: "じゃあね", wordZh: "拜拜" },
+      { id: "k_ju", group: "yoon", row: "じゃ行", col: 1, h: "じゅ", k: "ジュ", r: "ju", altR: ["jyu"], tip: "じ＋小ゅ連成一拍", wordJp: "十", wordKana: "じゅう", wordZh: "十" },
+      { id: "k_jo", group: "yoon", row: "じゃ行", col: 2, h: "じょ", k: "ジョ", r: "jo", altR: ["jyo"], tip: "じ＋小ょ連成一拍", wordJp: "上手", wordKana: "じょうず", wordZh: "擅長" },
+
+      { id: "k_bya", group: "yoon", row: "びゃ行", col: 0, h: "びゃ", k: "ビャ", r: "bya", tip: "び＋小ゃ連成一拍", wordJp: "三百", wordKana: "さんびゃく", wordZh: "三百" },
+      { id: "k_byu", group: "yoon", row: "びゃ行", col: 1, h: "びゅ", k: "ビュ", r: "byu", tip: "び＋小ゅ連成一拍", wordJp: "インタビュー", wordKana: "インタビュー", wordZh: "訪問" },
+      { id: "k_byo", group: "yoon", row: "びゃ行", col: 2, h: "びょ", k: "ビョ", r: "byo", tip: "び＋小ょ連成一拍", wordJp: "病院", wordKana: "びょういん", wordZh: "醫院" },
+
+      { id: "k_pya", group: "yoon", row: "ぴゃ行", col: 0, h: "ぴゃ", k: "ピャ", r: "pya", tip: "ぴ＋小ゃ連成一拍", wordJp: "六百", wordKana: "ろっぴゃく", wordZh: "六百" },
+      { id: "k_pyu", group: "yoon", row: "ぴゃ行", col: 1, h: "ぴゅ", k: "ピュ", r: "pyu", tip: "ぴ＋小ゅ連成一拍", wordJp: "コンピューター", wordKana: "コンピューター", wordZh: "電腦" },
+      { id: "k_pyo", group: "yoon", row: "ぴゃ行", col: 2, h: "ぴょ", k: "ピョ", r: "pyo", tip: "ぴ＋小ょ連成一拍", wordJp: "発表", wordKana: "はっぴょう", wordZh: "發表" }
+    ];
+
+    // Common single-kanji & equivalent-kana homophones returned by Japanese ASR for single syllables
+    const KANA_HOMOPHONES = {
+      "あ": ["あ","ああ","亜","阿"], "い": ["い","いい","胃","意","居","異","位"], "う": ["う","うう","鵜","卯"],
+      "え": ["え","ええ","絵","柄","江"], "お": ["お","おお","尾","緒","小","を"],
+      "か": ["か","蚊","可","家","科","課","化"], "き": ["き","木","気","黄","期","記","機"], "く": ["く","区","苦","句","九","9"],
+      "け": ["け","毛","家"], "こ": ["こ","子","個","小","戸","粉"],
+      "さ": ["さ","差","左","さあ"], "し": ["し","死","市","詩","四","4","氏","師"], "す": ["す","酢","巣","素"],
+      "せ": ["せ","背","世","瀬"], "そ": ["そ","祖","素","粗"],
+      "た": ["た","田","他","多"], "ち": ["ち","血","地","知","千"], "つ": ["つ","津","都"], "て": ["て","手"], "と": ["と","戸","都","途","十"],
+      "な": ["な","名","菜","な"], "に": ["に","二","2","荷","似"], "ぬ": ["ぬ","奴"], "ね": ["ね","根","音","値","寝"], "の": ["の","野","の"],
+      "は": ["は","歯","葉","派","羽","わ"], "ひ": ["ひ","日","火","非","比","費"], "ふ": ["ふ","府","不","負","歩","麩"],
+      "へ": ["へ","屁","へ","え"], "ほ": ["ほ","帆","穂","歩"],
+      "ま": ["ま","間","魔","真","麻"], "み": ["み","身","実","見","美","三"], "む": ["む","無","六"], "め": ["め","目","芽","女"], "も": ["も","藻","喪","も"],
+      "や": ["や","矢","屋","八"], "ゆ": ["ゆ","湯","油"], "よ": ["よ","夜","世","四","代"],
+      "ら": ["ら","等","ら"], "り": ["り","利","理","里"], "る": ["る","留"], "れ": ["れ","礼"], "ろ": ["ろ","炉","路","六"],
+      "わ": ["わ","輪","和","話","羽"], "を": ["を","お","尾","小","おお"], "ん": ["ん","うん","んー"],
+      "が": ["が","蛾","画","我"], "ぎ": ["ぎ","義","技","議"], "ぐ": ["ぐ","具","愚"], "げ": ["げ","下","げ"], "ご": ["ご","五","5","語","後","碁"],
+      "ざ": ["ざ","座"], "じ": ["じ","字","時","地","自","次","じ","ぢ"], "ず": ["ず","図","頭","ず","づ"], "ぜ": ["ぜ","是"], "ぞ": ["ぞ","象","ぞ"],
+      "だ": ["だ","打","駄","だ"], "ぢ": ["ぢ","じ","字","時","地"], "づ": ["づ","ず","図"], "で": ["で","出","で"], "ど": ["ど","度","土","ど"],
+      "ば": ["ば","場","馬","ば"], "び": ["び","美","微","び"], "ぶ": ["ぶ","部","武","分"], "べ": ["べ","辺","部"], "ぼ": ["ぼ","母","墓","ぼ"],
+      "ぱ": ["ぱ","パ","ぱ"], "ぴ": ["ぴ","ピ","ぴ"], "ぷ": ["ぷ","プ","ぷ"], "ぺ": ["ぺ","ペ","ぺ"], "ぽ": ["ぽ","ポ","ぽ"]
+    };
+
     // =========================================================================
     // 1. JLPT N5 STARTER DATA BANK
     // =========================================================================
@@ -1053,12 +1425,16 @@
         }
         window.speechSynthesis.speak(utter);
       },
-      startASR({ expected, onResult, onStatus, onError }) {
+      activeRecCallback: null,
+      startASR({ expected, onResult, onStatus, onError, onRecordingChange }) {
+        const setRec = onRecordingChange || updateRecordButtonUI;
+        this.activeRecCallback = setRec;
         if (window.DESKTOP_SPEECH_API?.recognize) {
+          setRec(true);
           onStatus("桌面版 ASR 聆聽中...");
           window.DESKTOP_SPEECH_API.recognize({ lang: "ja-JP", expected })
-            .then(res => onResult(res.transcript || "", res.confidence || 0.9))
-            .catch(err => onError(String(err)));
+            .then(res => { setRec(false); onResult(res.transcript || "", res.confidence || 0.9); })
+            .catch(err => { setRec(false); onError(String(err)); });
           return;
         }
         const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1070,29 +1446,29 @@
           const rec = new Rec();
           rec.lang = "ja-JP";
           rec.interimResults = false;
-          rec.maxAlternatives = 3;
+          rec.maxAlternatives = 5;
           this.recognition = rec;
           this.isRecording = true;
-          onStatus("聆聽中，請讀出日文...");
+          onStatus("聆聽中，請清晰讀出日文...");
           rec.onresult = (event) => {
             const alts = [];
             for (let i = 0; i < event.results[0].length; i++) alts.push(event.results[0][i].transcript);
             onResult(alts[0] || "", event.results[0][0].confidence || 0.85, alts);
           };
-          rec.onerror = (e) => { this.isRecording = false; onError(`語音辨識未能完成（${e.error}）。`); };
-          rec.onend = () => { this.isRecording = false; updateRecordButtonUI(false); };
+          rec.onerror = (e) => { this.isRecording = false; setRec(false); onError(`語音辨識未能完成（${e.error}）。`); };
+          rec.onend = () => { this.isRecording = false; setRec(false); };
           rec.start();
-          updateRecordButtonUI(true);
+          setRec(true);
         } catch (err) {
           this.isRecording = false;
-          updateRecordButtonUI(false);
+          setRec(false);
           onError(String(err));
         }
       },
       stopASR() {
         if (this.recognition && this.isRecording) this.recognition.stop();
         this.isRecording = false;
-        updateRecordButtonUI(false);
+        if (this.activeRecCallback) this.activeRecCallback(false);
       }
     };
     window.SpeechBridge = SpeechBridge;
@@ -1102,11 +1478,15 @@
     // =========================================================================
     const STORAGE_KEY = "n5_trainer_state_v1";
     let state = {
+      kana: [...DEFAULT_KANA],
       vocab: [...DEFAULT_VOCAB],
       grammar: [...DEFAULT_GRAMMAR],
       masteredIds: [],
       wrongIds: [],
-      activeTab: "vocab",
+      activeTab: "kana",
+      kanaGroup: "seion",
+      kanaDisplay: "both",
+      selectedKanaId: DEFAULT_KANA[0].id,
       vocabViewMode: "card",
       vocabFrontSide: "jp",
       vocabIndex: 0,
@@ -1165,17 +1545,236 @@
     function updateHeaderStats() {
       document.getElementById("stat-mastered").textContent = `${state.masteredIds.length} / ${state.vocab.length}`;
       document.getElementById("stat-wrong").textContent = String(state.wrongIds.length);
-      document.getElementById("data-summary-counts").textContent = `${state.vocab.length} 個 N5 核心生字 · ${state.grammar.length} 條核心句式`;
+      document.getElementById("data-summary-counts").textContent = `${state.kana.length} 個五十音假名 · ${state.vocab.length} 個 N5 核心生字 · ${state.grammar.length} 條核心句式`;
       renderWrongBankList();
     }
 
     function switchTab(tabName) {
+      if (SpeechBridge.isRecording) SpeechBridge.stopASR();
       state.activeTab = tabName;
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById(`tab-${tabName}`)?.classList.remove("hidden");
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       if (tabName === "speech" && !state.currentSpeechItem) pickRandomSpeechPrompt();
       if (tabName === "data") updateHeaderStats();
+    }
+
+    // =========================================================================
+    // 4.5 KANA MODULE (清音 / 濁音・半濁音 / 拗音 + TTS + ASR 比對)
+    // =========================================================================
+    function getSelectedKana() {
+      return state.kana.find(x => x.id === state.selectedKanaId) || state.kana[0];
+    }
+
+    function scoreKanaTranscript(item, alts) {
+      const targetH = normalizeJapanese(item.h);
+      const homophones = new Set([
+        targetH,
+        normalizeJapanese(item.k),
+        ...(KANA_HOMOPHONES[item.h] || []).map(normalizeJapanese),
+        normalizeJapanese(item.wordJp),
+        normalizeJapanese(item.wordKana)
+      ]);
+      const validRomaji = new Set([item.r, ...(item.altR || [])].map(x => x.toLowerCase()));
+
+      let bestScore = 0;
+      let bestText = alts[0] || "";
+      let matchNote = "";
+
+      for (const raw of alts) {
+        const trimmed = (raw || "").trim();
+        if (!trimmed) continue;
+        const lower = trimmed.toLowerCase();
+        const converted = /^[a-zA-Z\s'-]+$/.test(trimmed) ? romajiToHiragana(trimmed) : trimmed;
+        const norm = normalizeJapanese(converted);
+
+        if (validRomaji.has(lower) || homophones.has(norm)) {
+          bestScore = 100;
+          bestText = trimmed;
+          if (norm !== targetH && norm !== normalizeJapanese(item.wordKana) && norm !== normalizeJapanese(item.wordJp)) {
+            matchNote = `（語音系統轉成同音字「${trimmed}」，讀音與「${item.h}」完全一致）`;
+          } else if (norm === normalizeJapanese(item.wordJp) || norm === normalizeJapanese(item.wordKana)) {
+            matchNote = `（範例詞「${item.wordJp}」發音正確！）`;
+          }
+          break;
+        }
+        // Check if recognized text starts with or contains exact target syllable or sample word
+        const sChar = Math.max(similarityScore(converted, item.h), similarityScore(converted, item.wordKana), similarityScore(trimmed, item.wordJp));
+        if (sChar > bestScore) {
+          bestScore = sChar;
+          bestText = trimmed;
+        }
+      }
+      return { score: bestScore, heard: bestText, note: matchNote };
+    }
+
+    function setKanaGroup(grp) {
+      state.kanaGroup = grp;
+      const firstInGroup = state.kana.find(x => x.group === grp);
+      if (firstInGroup) state.selectedKanaId = firstInGroup.id;
+      renderKanaSection();
+    }
+
+    function setKanaDisplay(disp) {
+      state.kanaDisplay = disp;
+      renderKanaSection();
+    }
+
+    function selectKana(id) {
+      state.selectedKanaId = id;
+      renderKanaSection();
+      const autoSpeak = document.getElementById("kana-auto-speak")?.checked;
+      if (autoSpeak) speakSelectedKana(0.95);
+    }
+
+    function pickRandomKana() {
+      const pool = state.kana.filter(x => x.group === state.kanaGroup);
+      if (!pool.length) return;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      selectKana(item.id);
+    }
+
+    function speakSelectedKana(rate) {
+      const item = getSelectedKana();
+      if (!item) return;
+      // For 'を', speak 'お' so TTS reliably pronounces standard 'o'
+      const spoken = item.h === "を" ? "お" : item.h;
+      SpeechBridge.speak(spoken, rate);
+    }
+
+    function speakKanaSampleWord() {
+      const item = getSelectedKana();
+      if (item) SpeechBridge.speak(item.wordKana || item.wordJp, 0.9);
+    }
+
+    function updateKanaASRButton(rec) {
+      const btn = document.getElementById("btn-kana-asr");
+      if (!btn) return;
+      btn.textContent = rec ? "■ 停止錄音" : "● 聽我發音比對 (ASR)";
+      btn.style.background = rec ? "var(--error)" : "";
+      btn.style.borderColor = rec ? "var(--error)" : "";
+    }
+
+    function toggleKanaASR() {
+      if (SpeechBridge.isRecording) { SpeechBridge.stopASR(); return; }
+      const item = getSelectedKana();
+      if (!item) return;
+      SpeechBridge.startASR({
+        expected: item.h,
+        onRecordingChange: updateKanaASRButton,
+        onStatus: m => { document.getElementById("kana-asr-status").textContent = m; },
+        onResult: (tr, conf, alts) => {
+          document.getElementById("kana-asr-status").textContent = `完成辨識（信心度 ${Math.round(conf * 100)}%）`;
+          renderKanaASRScore(item, alts || [tr]);
+        },
+        onError: m => {
+          document.getElementById("kana-asr-status").textContent = "未啟動咪高峰";
+          document.getElementById("kana-asr-result").innerHTML = `<span class="text-warn">${escapeHtml(m)}</span>`;
+        }
+      });
+    }
+
+    function evaluateSimulatedKanaASR() {
+      const val = document.getElementById("kana-asr-sim").value.trim();
+      if (!val) return;
+      const item = getSelectedKana();
+      document.getElementById("kana-asr-status").textContent = "模擬比對完成";
+      renderKanaASRScore(item, [val]);
+    }
+
+    function renderKanaASRScore(item, alts) {
+      const { score, heard, note } = scoreKanaTranscript(item, alts);
+      const cls = score >= 85 ? "text-ok" : score >= 50 ? "text-warn" : "text-err";
+      const verdict = score >= 85
+        ? `發音準確！${note}`
+        : score >= 50
+          ? "讀音接近，可以再聽多次電腦發音調整口形。"
+          : `系統聽到「${heard}」，同目標音「${item.h} (${item.r})」有偏差；單音較短時亦可試下讀範例詞「${item.wordJp} (${item.wordKana})」再比對！`;
+      document.getElementById("kana-asr-result").innerHTML = `
+        <div class="row-between">
+          <div>系統聽到：<strong style="font-size:16px; color:var(--text);">${escapeHtml(heard)}</strong></div>
+          <strong class="${cls}">吻合度 ${score}%</strong>
+        </div>
+        <div class="${cls}" style="font-size:12px; margin-top:4px;">${escapeHtml(verdict)}</div>
+      `;
+    }
+
+    function renderKanaSection() {
+      ["seion", "dakuon", "yoon"].forEach(g => {
+        document.getElementById(`kana-grp-${g}`)?.classList.toggle("btn-primary", state.kanaGroup === g);
+      });
+      ["both", "hira", "kata"].forEach(d => {
+        document.getElementById(`kana-disp-${d}`)?.classList.toggle("btn-primary", state.kanaDisplay === d);
+      });
+
+      const cur = getSelectedKana();
+      const grpNames = { seion: "清音（五十音圖）", dakuon: "濁音・半濁音表", yoon: "拗音表（合音）" };
+      document.getElementById("kana-chart-title").textContent = grpNames[state.kanaGroup] || "五十音";
+
+      if (cur) {
+        const showBoth = state.kanaDisplay === "both";
+        const hEl = document.getElementById("kana-hero-hira");
+        const kEl = document.getElementById("kana-hero-kata");
+        if (state.kanaDisplay === "kata") {
+          hEl.textContent = cur.k;
+          kEl.textContent = cur.h;
+          kEl.classList.remove("hidden");
+        } else {
+          hEl.textContent = cur.h;
+          kEl.textContent = cur.k;
+          kEl.classList.toggle("hidden", !showBoth && state.kanaDisplay === "hira" ? false : false);
+        }
+        document.getElementById("kana-hero-romaji").textContent = cur.r;
+        document.getElementById("kana-hero-group").textContent = cur.row;
+        document.getElementById("kana-hero-meta").innerHTML = `
+          <div>發音重點：${escapeHtml(cur.tip)}</div>
+          <div class="row" style="margin-top:6px; gap:8px;">
+            <span>範例詞：<strong style="color:var(--text);">${escapeHtml(cur.wordJp)}</strong>（${escapeHtml(cur.wordKana)} · ${escapeHtml(cur.wordZh)}）</span>
+            <button type="button" class="btn btn-sm" onclick="speakKanaSampleWord()">▶ 讀範例詞</button>
+          </div>
+        `;
+      }
+
+      // Render grid aligned by rows & columns
+      const items = state.kana.filter(x => x.group === state.kanaGroup);
+      const isYoon = state.kanaGroup === "yoon";
+      const cols = isYoon ? 3 : 5;
+      const colHeads = isYoon ? ["ya ゃ", "yu ゅ", "yo ょ"] : ["a 段", "i 段", "u 段", "e 段", "o 段"];
+      const rowsOrder = [...new Set(items.map(x => x.row))];
+
+      let html = `<div class="${isYoon ? "kana-grid-3" : "kana-grid-5"}">`;
+      colHeads.forEach(ch => { html += `<div class="kana-col-head">${ch}</div>`; });
+
+      rowsOrder.forEach(rowName => {
+        const rowItems = items.filter(x => x.row === rowName);
+        for (let c = 0; c < cols; c++) {
+          const cell = rowItems.find(x => x.col === c);
+          if (!cell) {
+            html += `<div class="kana-cell empty" aria-hidden="true"></div>`;
+          } else {
+            const active = cell.id === state.selectedKanaId ? "active" : "";
+            const primaryChar = state.kanaDisplay === "kata" ? cell.k : cell.h;
+            const secondaryHtml = state.kanaDisplay === "both" ? `<span class="kana-cell-secondary">${escapeHtml(cell.k)}</span>` : "";
+            html += `
+              <button type="button" class="kana-cell ${active}" onclick="selectKana('${cell.id}')">
+                <span class="kana-cell-primary">${escapeHtml(primaryChar)}</span>
+                ${secondaryHtml}
+                <span class="kana-cell-romaji">${escapeHtml(cell.r)}</span>
+              </button>
+            `;
+          }
+        }
+      });
+      html += `</div>`;
+      document.getElementById("kana-chart-grid").innerHTML = html;
+    }
+
+    function startKanaQuickQuiz() {
+      switchTab("quiz");
+      document.getElementById("quiz-type").value = "kana";
+      document.getElementById("quiz-kana-group").value = state.kanaGroup;
+      syncQuizSetupOptions();
+      startQuiz();
     }
 
     function populateCategoryDropdowns() {
@@ -1459,10 +2058,50 @@
     // =========================================================================
     function syncQuizSetupOptions() {
       const t = document.getElementById("quiz-type").value;
+      const isKana = t === "kana";
       const isV = t === "vocab" || t === "mixed";
+      document.getElementById("quiz-kana-group-wrap").classList.toggle("hidden", !isKana);
+      document.getElementById("quiz-kana-mode-wrap").classList.toggle("hidden", !isKana);
       ["quiz-dir-wrap", "quiz-input-wrap", "quiz-cat-wrap"].forEach(id => {
-        document.getElementById(id).style.opacity = isV ? "1" : "0.45";
+        const el = document.getElementById(id);
+        el.classList.toggle("hidden", isKana);
+        el.style.opacity = isV ? "1" : "0.45";
       });
+    }
+
+    function buildKanaQuestion(item, mode, pool) {
+      let sub = mode;
+      if (sub === "mix") {
+        const modes = ["kana2romaji", "hira2kata", "audio2kana"];
+        sub = modes[Math.floor(Math.random() * modes.length)];
+      }
+      // Exclude homophones with identical romaji from distractors
+      const distractors = shuffleCopy(pool.filter(x => x.id !== item.id && x.r !== item.r)).slice(0, 3);
+      if (sub === "kana2romaji") {
+        const showKata = Math.random() < 0.5;
+        return {
+          kind: "kana", sub, item, showKata,
+          promptLabel: showKata ? "五十音：片假名 → 羅馬音" : "五十音：平假名 → 羅馬音",
+          choices: shuffleCopy([item.r, ...distractors.map(d => d.r)]),
+          hint: `${item.row} · ${item.tip}`
+        };
+      }
+      if (sub === "hira2kata") {
+        const toKata = Math.random() < 0.5;
+        return {
+          kind: "kana", sub, item, toKata,
+          promptLabel: toKata ? "五十音：平假名 → 片假名" : "五十音：片假名 → 平假名",
+          choices: shuffleCopy([toKata ? item.k : item.h, ...distractors.map(d => toKata ? d.k : d.h)]),
+          hint: `讀音係「${item.r}」（${item.row}）`
+        };
+      }
+      const askKata = Math.random() < 0.5;
+      return {
+        kind: "kana", sub: "audio2kana", item, askKata,
+        promptLabel: askKata ? "五十音聽音辨字（片假名）" : "五十音聽音辨字（平假名）",
+        choices: shuffleCopy([askKata ? item.k : item.h, ...distractors.map(d => askKata ? d.k : d.h)]),
+        hint: `屬於「${item.row}」，範例詞：${item.wordJp} (${item.wordZh})`
+      };
     }
 
     function buildVocabQuestion(item, direction, answerMode) {
@@ -1517,7 +2156,14 @@
       }
 
       const questions = [];
-      if (qType === "vocab") {
+      if (qType === "kana") {
+        const kGrp = document.getElementById("quiz-kana-group").value;
+        const kMode = document.getElementById("quiz-kana-mode").value;
+        const kanaPool = kGrp === "all" ? [...state.kana] : state.kana.filter(x => x.group === kGrp);
+        shuffleCopy(kanaPool).slice(0, Math.min(count, kanaPool.length)).forEach(item => {
+          questions.push(buildKanaQuestion(item, kMode, kanaPool));
+        });
+      } else if (qType === "vocab") {
         shuffleCopy(vocabPool).slice(0, Math.min(count, vocabPool.length)).forEach(item => questions.push(buildVocabQuestion(item, direction, answerMode)));
       } else if (qType === "grammar-fill") {
         shuffleCopy(state.grammar).slice(0, Math.min(count, state.grammar.length)).forEach(g => questions.push(buildGrammarFillQuestion(g)));
@@ -1559,7 +2205,40 @@
       document.getElementById("quiz-next-btn").classList.add("hidden");
 
       const box = document.getElementById("quiz-question-box");
-      if (q.kind === "vocab") {
+      if (q.kind === "kana") {
+        const spoken = q.item.h === "を" ? "お" : q.item.h;
+        let promptHtml = "";
+        if (q.sub === "kana2romaji") {
+          const ch = q.showKata ? q.item.k : q.item.h;
+          promptHtml = `<div style="text-align:center; padding:10px 0;">
+            <div class="muted" style="font-size:12px;">選出正確羅馬音讀法（${escapeHtml(q.item.row)}）</div>
+            <div class="jp-huge" style="font-size:clamp(42px, 12vw, 60px); margin-top:4px;">${escapeHtml(ch)}</div>
+            <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="SpeechBridge.speak('${escapeJs(spoken)}', 0.9)">▶ 聽發音</button>
+          </div>`;
+        } else if (q.sub === "hira2kata") {
+          const src = q.toKata ? q.item.h : q.item.k;
+          promptHtml = `<div style="text-align:center; padding:10px 0;">
+            <div class="muted" style="font-size:12px;">選出對應的${q.toKata ? "片假名" : "平假名"}</div>
+            <div class="jp-huge" style="font-size:clamp(42px, 12vw, 60px); margin-top:4px;">${escapeHtml(src)}</div>
+            <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="SpeechBridge.speak('${escapeJs(spoken)}', 0.9)">▶ 聽發音</button>
+          </div>`;
+        } else {
+          promptHtml = `<div style="text-align:center; padding:14px 0;">
+            <div class="muted" style="font-size:12px; margin-bottom:10px;">收聽電腦發音，揀出對應的${q.askKata ? "片假名" : "平假名"}</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="SpeechBridge.speak('${escapeJs(spoken)}', 0.9)">▶ 播放發音</button>
+              <button type="button" class="btn" onclick="SpeechBridge.speak('${escapeJs(spoken)}', 0.7)">慢速 0.7x</button>
+            </div>
+          </div>`;
+          setTimeout(() => SpeechBridge.speak(spoken, 0.9), 180);
+        }
+        const choicesHtml = `<div class="choice-grid" style="max-width:460px; margin:10px auto 0;">
+          ${q.choices.map((ch, idx) => `
+            <button type="button" class="choice-btn" style="text-align:center; font-size:20px;" onclick="selectQuizChoice(${idx}, '${escapeJs(ch)}')">${escapeHtml(ch)}</button>
+          `).join("")}
+        </div>`;
+        box.innerHTML = promptHtml + choicesHtml;
+      } else if (q.kind === "vocab") {
         let promptHtml = "";
         if (q.dir === "jp2zh") {
           promptHtml = `<div style="text-align:center; padding:12px 0;">
@@ -1668,7 +2347,18 @@
       const q = qz.questions[qz.index];
       let isCorrect = false, userAnswer = "", correctDisplay = "", explain = "";
 
-      if (q.kind === "vocab") {
+      if (q.kind === "kana") {
+        if (!qz.selectedChoice) { alert("請先揀一個選項！"); return; }
+        userAnswer = qz.selectedChoice;
+        const expected = q.sub === "kana2romaji"
+          ? q.item.r
+          : q.sub === "hira2kata"
+            ? (q.toKata ? q.item.k : q.item.h)
+            : (q.askKata ? q.item.k : q.item.h);
+        isCorrect = userAnswer === expected;
+        correctDisplay = `${q.item.h} / ${q.item.k} (${q.item.r})`;
+        explain = `${q.item.row} · 範例詞：${q.item.wordJp}（${q.item.wordKana} · ${q.item.wordZh}）`;
+      } else if (q.kind === "vocab") {
         if (q.answerMode === "choice") {
           if (!qz.selectedChoice) { alert("請先揀一個選項！"); return; }
           userAnswer = qz.selectedChoice;
@@ -1725,11 +2415,12 @@
       const fb = document.getElementById("quiz-feedback");
       fb.className = `feedback ${isCorrect ? "ok" : "err"}`;
       fb.innerHTML = `
-        <div class="${isCorrect ? "text-ok" : "text-err"}" style="font-weight:700;">${isCorrect ? "✓ 答對了！" : "✕ 答錯了，已記錄以供重溫"}</div>
+        <div class="${isCorrect ? "text-ok" : "text-err"}" style="font-weight:700;">${isCorrect ? "✓ 答對了！" : "✕ 答錯了"}</div>
         <div style="margin-top:4px;">標準答案：<strong>${escapeHtml(correctDisplay)}</strong></div>
         <div class="muted" style="font-size:12px; margin-top:2px;">${escapeHtml(explain)}</div>
       `;
-      if (q.kind === "vocab") SpeechBridge.speak(q.item.kana, 0.95);
+      if (q.kind === "kana") SpeechBridge.speak(q.item.h === "を" ? "お" : q.item.h, 0.9);
+      else if (q.kind === "vocab") SpeechBridge.speak(q.item.kana, 0.95);
       else if (q.kind === "scramble") SpeechBridge.speak(correctDisplay, 0.9);
     }
 
@@ -1796,7 +2487,10 @@
 
     function setSpeechSource(src) { state.speechSource = src; pickRandomSpeechPrompt(); }
     function pickRandomSpeechPrompt() {
-      if (state.speechSource === "vocab") {
+      if (state.speechSource === "kana") {
+        const k = state.kana[Math.floor(Math.random() * state.kana.length)];
+        state.currentSpeechItem = { isKana: true, kanaItem: k, jp: `${k.h} / ${k.k}`, kana: k.h, romaji: k.r, zh: `${k.row} · 範例：${k.wordJp} (${k.wordZh})` };
+      } else if (state.speechSource === "vocab") {
         const v = state.vocab[Math.floor(Math.random() * state.vocab.length)];
         state.currentSpeechItem = { jp: v.kanji, kana: v.kana, romaji: v.romaji, zh: v.meaning };
       } else {
@@ -1807,19 +2501,25 @@
     }
 
     function renderSpeechPrompt() {
+      document.getElementById("sp-src-kana")?.classList.toggle("btn-primary", state.speechSource === "kana");
       document.getElementById("sp-src-vocab").classList.toggle("btn-primary", state.speechSource === "vocab");
       document.getElementById("sp-src-sentence").classList.toggle("btn-primary", state.speechSource === "sentence");
       const cur = state.currentSpeechItem;
       if (!cur) return;
       document.getElementById("speech-prompt-card").innerHTML = `
-        ${cur.jp !== cur.kana ? `<div class="kana-sub">${escapeHtml(cur.kana)}</div>` : ""}
+        ${!cur.isKana && cur.jp !== cur.kana ? `<div class="kana-sub">${escapeHtml(cur.kana)}</div>` : ""}
         <div class="jp-huge" style="font-size:clamp(26px,4.5vw,40px);">${escapeHtml(cur.jp)}</div>
         ${cur.romaji ? `<div class="romaji-sub">${escapeHtml(cur.romaji)}</div>` : ""}
-        <div class="meaning-lg" style="font-size:17px;">${escapeHtml(cur.zh)}</div>
+        <div class="meaning-lg" style="font-size:16px;">${escapeHtml(cur.zh)}</div>
       `;
     }
 
-    function playSpeechPrompt(rate) { if (state.currentSpeechItem) SpeechBridge.speak(state.currentSpeechItem.jp, rate); }
+    function playSpeechPrompt(rate) {
+      const cur = state.currentSpeechItem;
+      if (!cur) return;
+      const text = cur.isKana ? (cur.kana === "を" ? "お" : cur.kana) : cur.jp;
+      SpeechBridge.speak(text, rate);
+    }
     function updateRecordButtonUI(rec) {
       const btn = document.getElementById("btn-asr-record");
       btn.textContent = rec ? "■ 停止錄音" : "● 開始錄音跟讀 (ASR)";
@@ -1831,7 +2531,8 @@
       if (SpeechBridge.isRecording) { SpeechBridge.stopASR(); return; }
       if (!state.currentSpeechItem) return;
       SpeechBridge.startASR({
-        expected: state.currentSpeechItem.jp,
+        expected: state.currentSpeechItem.isKana ? state.currentSpeechItem.kana : state.currentSpeechItem.jp,
+        onRecordingChange: updateRecordButtonUI,
         onStatus: m => { document.getElementById("asr-status-text").textContent = m; },
         onResult: (tr, conf, alts) => {
           document.getElementById("asr-status-text").textContent = `完成辨識（信心度 ${Math.round(conf * 100)}%）`;
@@ -1849,24 +2550,29 @@
       if (!val) return;
       const converted = /^[a-zA-Z\s'-]+$/.test(val) ? romajiToHiragana(val) : val;
       document.getElementById("asr-status-text").textContent = "模擬比對完成";
-      evaluateASRTranscript(converted, [converted]);
+      evaluateASRTranscript(converted, [val, converted]);
     }
 
     function evaluateASRTranscript(transcript, alts) {
       const cur = state.currentSpeechItem;
-      let best = 0, bestText = transcript;
-      for (const cand of alts) {
-        const sc = Math.max(similarityScore(cand, cur.jp), similarityScore(cand, cur.kana));
-        if (sc > best) { best = sc; bestText = cand; }
+      let best = 0, bestText = transcript, extraNote = "";
+      if (cur.isKana && cur.kanaItem) {
+        const res = scoreKanaTranscript(cur.kanaItem, alts);
+        best = res.score; bestText = res.heard; extraNote = res.note;
+      } else {
+        for (const cand of alts) {
+          const sc = Math.max(similarityScore(cand, cur.jp), similarityScore(cand, cur.kana));
+          if (sc > best) { best = sc; bestText = cand; }
+        }
       }
       const cls = best >= 85 ? "text-ok" : best >= 60 ? "text-warn" : "text-err";
-      const msg = best >= 85 ? "發音清晰準確！" : best >= 60 ? "大致聽得出，可以再聽多次示範微調！" : "差距較大，建議用慢速 0.7x 重聽再跟讀。";
+      const msg = best >= 85 ? `發音清晰準確！${extraNote}` : best >= 60 ? "大致聽得出，可以再聽多次示範微調！" : "差距較大，建議用慢速 0.7x 重聽再跟讀。";
       document.getElementById("asr-transcript-display").innerHTML = `
         <div class="row-between">
           <div>系統聽到：<strong style="font-size:16px; color:var(--text);">${escapeHtml(bestText)}</strong></div>
           <strong class="${cls}">吻合度 ${best}%</strong>
         </div>
-        <div class="${cls}" style="font-size:12px; margin-top:4px;">${msg}</div>
+        <div class="${cls}" style="font-size:12px; margin-top:4px;">${escapeHtml(msg)}</div>
       `;
     }
 
@@ -1881,7 +2587,7 @@
     }
 
     function exportDataJSON() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), level: "JLPT N5", vocab: state.vocab, grammar: state.grammar }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), level: "JLPT N5", kana: state.kana, vocab: state.vocab, grammar: state.grammar }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = "jlpt_n5_data.json"; a.click();
@@ -1972,11 +2678,12 @@
     initTheme();
     loadState();
     populateCategoryDropdowns();
+    renderKanaSection();
     setVocabViewMode("card");
     renderGrammarSection();
     syncQuizSetupOptions();
     updateHeaderStats();
-    switchTab("vocab");
+    switchTab("kana");
     refreshSpeechCapabilitiesUI();
     if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = refreshSpeechCapabilitiesUI;
   </script>
