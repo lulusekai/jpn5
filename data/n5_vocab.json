@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "v01",
+    "category": "寒暄與日常",
+    "kanji": "おはようございます",
+    "kana": "おはようございます",
+    "romaji": "ohayou gozaimasu",
+    "meaning": "早安、早晨",
+    "altZh": [
+      "早晨",
+      "早安"
+    ],
+    "pos": "寒暄語",
+    "exampleJp": "先生、おはようございます。",
+    "exampleKana": "せんせい、おはようございます。",
+    "exampleZh": "老師，早晨。"
+  },
+  {
+    "id": "v02",
+    "category": "寒暄與日常",
+    "kanji": "ありがとうございます",
+    "kana": "ありがとうございます",
+    "romaji": "arigatou gozaimasu",
+    "meaning": "多謝、謝謝",
+    "altZh": [
+      "多謝",
+      "謝謝",
+      "唔該"
+    ],
+    "pos": "寒暄語",
+    "exampleJp": "手伝ってくれて、ありがとうございます。",
+    "exampleKana": "てつだってくれて、ありがとうございます。",
+    "exampleZh": "多謝你幫手。"
+  },
+  {
+    "id": "v03",
+    "category": "寒暄與日常",
+    "kanji": "すみません",
+    "kana": "すみません",
+    "romaji": "sumimasen",
+    "meaning": "唔好意思、對唔住、借過",
+    "altZh": [
+      "唔好意思",
+      "對唔住",
+      "抱歉",
+      "請問"
+    ],
+    "pos": "寒暄語",
+    "exampleJp": "すみません、駅はどこですか。",
+    "exampleKana": "すみません、えきはどこですか。",
+    "exampleZh": "唔好意思，請問車站在哪裡？"
+  },
+  {
+    "id": "v04",
+    "category": "寒暄與日常",
+    "kanji": "はじめまして",
+    "kana": "はじめまして",
+    "romaji": "hajimemashite",
+    "meaning": "初次見面",
+    "altZh": [
+      "初次見面"
+    ],
+    "pos": "寒暄語",
+    "exampleJp": "はじめまして、リーです。",
+    "exampleKana": "はじめまして、リーです。",
+    "exampleZh": "初次見面，我係李。"
+  },
+  {
+    "id": "v05",
+    "category": "寒暄與日常",
+    "kanji": "お願いします",
+    "kana": "おねがいします",
+    "romaji": "onegaishimasu",
+    "meaning": "拜託、唔該",
+    "altZh": [
+      "拜託",
+      "唔該",
+      "請"
+    ],
+    "pos": "寒暄語",
+    "exampleJp": "水を一つお願いします。",
+    "exampleKana": "みずをひとつおねがいします。",
+    "exampleZh": "唔該要一杯水。"
+  },
+  {
+    "id": "v06",
+    "category": "寒暄與日常",
+    "kanji": "大丈夫",
+    "kana": "だいじょうぶ",
+    "romaji": "daijoubu",
+    "meaning": "無問題、唔緊要、沒關係",
+    "altZh": [
+      "無問題",
+      "沒關係",
+      "唔緊要",
+      "可以"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "ええ、大丈夫ですよ。",
+    "exampleKana": "ええ、だいじょうぶですよ。",
+    "exampleZh": "係呀，無問題。"
+  },
+  {
+    "id": "v07",
+    "category": "寒暄與日常",
+    "kanji": "分かりました",
+    "kana": "わかりました",
+    "romaji": "wakarimashita",
+    "meaning": "明白、知道咗",
+    "altZh": [
+      "明白",
+      "知道了",
+      "明"
+    ],
+    "pos": "常用句",
+    "exampleJp": "はい、分かりました。",
+    "exampleKana": "はい、わかりました。",
+    "exampleZh": "好，明白了。"
+  },
+  {
+    "id": "v08",
+    "category": "人物與代詞",
+    "kanji": "私",
+    "kana": "わたし",
+    "romaji": "watashi",
+    "meaning": "我",
+    "altZh": [
+      "我"
+    ],
+    "pos": "代名詞",
+    "exampleJp": "私は学生です。",
+    "exampleKana": "わたしはがくせいです。",
+    "exampleZh": "我係學生。"
+  },
+  {
+    "id": "v09",
+    "category": "人物與代詞",
+    "kanji": "友達",
+    "kana": "ともだち",
+    "romaji": "tomodachi",
+    "meaning": "朋友",
+    "altZh": [
+      "朋友"
+    ],
+    "pos": "名詞",
+    "exampleJp": "友達と映画を見ます。",
+    "exampleKana": "ともだちとえいがをみます。",
+    "exampleZh": "同朋友睇戲。"
+  },
+  {
+    "id": "v10",
+    "category": "人物與代詞",
+    "kanji": "先生",
+    "kana": "せんせい",
+    "romaji": "sensei",
+    "meaning": "老師",
+    "altZh": [
+      "老師",
+      "教師"
+    ],
+    "pos": "名詞",
+    "exampleJp": "田中さんは日本語の先生です。",
+    "exampleKana": "たなかさんはにほんごのせんせいです。",
+    "exampleZh": "田中先生係日文老師。"
+  },
+  {
+    "id": "v11",
+    "category": "人物與代詞",
+    "kanji": "学生",
+    "kana": "がくせい",
+    "romaji": "gakusei",
+    "meaning": "學生",
+    "altZh": [
+      "學生"
+    ],
+    "pos": "名詞",
+    "exampleJp": "私は大学の学生です。",
+    "exampleKana": "わたしはだいがくのがくせいです。",
+    "exampleZh": "我係大學生。"
+  },
+  {
+    "id": "v12",
+    "category": "人物與代詞",
+    "kanji": "家族",
+    "kana": "かぞく",
+    "romaji": "kazoku",
+    "meaning": "家人、家庭",
+    "altZh": [
+      "家人",
+      "家庭",
+      "屋企人"
+    ],
+    "pos": "名詞",
+    "exampleJp": "家族は四人です。",
+    "exampleKana": "かぞくはよにんです。",
+    "exampleZh": "屋企有四個人。"
+  },
+  {
+    "id": "v13",
+    "category": "人物與代詞",
+    "kanji": "人",
+    "kana": "ひと",
+    "romaji": "hito",
+    "meaning": "人",
+    "altZh": [
+      "人"
+    ],
+    "pos": "名詞",
+    "exampleJp": "あの人は誰ですか。",
+    "exampleKana": "あのひとはだれですか。",
+    "exampleZh": "嗰個人係邊個？"
+  },
+  {
+    "id": "v14",
+    "category": "人物與代詞",
+    "kanji": "子供",
+    "kana": "こども",
+    "romaji": "kodomo",
+    "meaning": "小朋友、孩子",
+    "altZh": [
+      "小朋友",
+      "孩子",
+      "細路"
+    ],
+    "pos": "名詞",
+    "exampleJp": "公園に子供がいます。",
+    "exampleKana": "こうえんにこどもがいます。",
+    "exampleZh": "公園有小朋友。"
+  },
+  {
+    "id": "v15",
+    "category": "時間與數字",
+    "kanji": "今日",
+    "kana": "きょう",
+    "romaji": "kyou",
+    "meaning": "今日、今天",
+    "altZh": [
+      "今日",
+      "今天"
+    ],
+    "pos": "名詞",
+    "exampleJp": "今日はいい天気ですね。",
+    "exampleKana": "きょうはいいてんきですね。",
+    "exampleZh": "今日天氣真好。"
+  },
+  {
+    "id": "v16",
+    "category": "時間與數字",
+    "kanji": "明日",
+    "kana": "あした",
+    "romaji": "ashita",
+    "meaning": "聽日、明天",
+    "altZh": [
+      "聽日",
+      "明天"
+    ],
+    "pos": "名詞",
+    "exampleJp": "明日、東京へ行きます。",
+    "exampleKana": "あした、とうきょうへいきます。",
+    "exampleZh": "聽日去東京。"
+  },
+  {
+    "id": "v17",
+    "category": "時間與數字",
+    "kanji": "昨日",
+    "kana": "きのう",
+    "romaji": "kinou",
+    "meaning": "尋日、昨天",
+    "altZh": [
+      "尋日",
+      "昨天"
+    ],
+    "pos": "名詞",
+    "exampleJp": "昨日、本を読みました。",
+    "exampleKana": "きのう、ほんをよみました。",
+    "exampleZh": "尋日睇咗書。"
+  },
+  {
+    "id": "v18",
+    "category": "時間與數字",
+    "kanji": "今",
+    "kana": "いま",
+    "romaji": "ima",
+    "meaning": "而家、現在",
+    "altZh": [
+      "而家",
+      "現在"
+    ],
+    "pos": "名詞",
+    "exampleJp": "今、何時ですか。",
+    "exampleKana": "いま、なんじですか。",
+    "exampleZh": "而家幾點？"
+  },
+  {
+    "id": "v19",
+    "category": "時間與數字",
+    "kanji": "毎日",
+    "kana": "まいにち",
+    "romaji": "mainichi",
+    "meaning": "每日、每天",
+    "altZh": [
+      "每日",
+      "每天"
+    ],
+    "pos": "名詞",
+    "exampleJp": "毎日日本語を勉強します。",
+    "exampleKana": "まいにちにほんごをべんきょうします。",
+    "exampleZh": "每日都學日文。"
+  },
+  {
+    "id": "v20",
+    "category": "時間與數字",
+    "kanji": "朝",
+    "kana": "あさ",
+    "romaji": "asa",
+    "meaning": "朝早、早上",
+    "altZh": [
+      "朝早",
+      "早上",
+      "早晨"
+    ],
+    "pos": "名詞",
+    "exampleJp": "朝、七時に起きます。",
+    "exampleKana": "あさ、しちじにおきます。",
+    "exampleZh": "朝早七點起身。"
+  },
+  {
+    "id": "v21",
+    "category": "時間與數字",
+    "kanji": "夜",
+    "kana": "よる",
+    "romaji": "yoru",
+    "meaning": "夜晚、晚上",
+    "altZh": [
+      "夜晚",
+      "晚上"
+    ],
+    "pos": "名詞",
+    "exampleJp": "夜、テレビを見ます。",
+    "exampleKana": "よる、テレビをみます。",
+    "exampleZh": "夜晚睇電視。"
+  },
+  {
+    "id": "v22",
+    "category": "時間與數字",
+    "kanji": "時間",
+    "kana": "じかん",
+    "romaji": "jikan",
+    "meaning": "時間",
+    "altZh": [
+      "時間"
+    ],
+    "pos": "名詞",
+    "exampleJp": "時間がありません。",
+    "exampleKana": "じかんがありません。",
+    "exampleZh": "無時間。"
+  },
+  {
+    "id": "v23",
+    "category": "地點與交通",
+    "kanji": "駅",
+    "kana": "えき",
+    "romaji": "eki",
+    "meaning": "車站",
+    "altZh": [
+      "車站"
+    ],
+    "pos": "名詞",
+    "exampleJp": "駅まで歩きます。",
+    "exampleKana": "えきまであるきます。",
+    "exampleZh": "行路去車站。"
+  },
+  {
+    "id": "v24",
+    "category": "地點與交通",
+    "kanji": "学校",
+    "kana": "がっこう",
+    "romaji": "gakkou",
+    "meaning": "學校",
+    "altZh": [
+      "學校"
+    ],
+    "pos": "名詞",
+    "exampleJp": "学校は九時に始まります。",
+    "exampleKana": "がっこうはくじにはじまります。",
+    "exampleZh": "學校九點開始。"
+  },
+  {
+    "id": "v25",
+    "category": "地點與交通",
+    "kanji": "会社",
+    "kana": "かいしゃ",
+    "romaji": "kaisha",
+    "meaning": "公司",
+    "altZh": [
+      "公司"
+    ],
+    "pos": "名詞",
+    "exampleJp": "父は会社で働いています。",
+    "exampleKana": "ちちはかいしゃではたらいています。",
+    "exampleZh": "爸爸喺公司返工。"
+  },
+  {
+    "id": "v26",
+    "category": "地點與交通",
+    "kanji": "家",
+    "kana": "いえ",
+    "romaji": "ie",
+    "meaning": "屋企、家、房子",
+    "altZh": [
+      "屋企",
+      "家",
+      "房子"
+    ],
+    "pos": "名詞",
+    "exampleJp": "六時に家へ帰ります。",
+    "exampleKana": "ろくじにいえへかえります。",
+    "exampleZh": "六點返屋企。"
+  },
+  {
+    "id": "v27",
+    "category": "地點與交通",
+    "kanji": "店",
+    "kana": "みせ",
+    "romaji": "mise",
+    "meaning": "舖頭、商店",
+    "altZh": [
+      "舖頭",
+      "商店",
+      "店"
+    ],
+    "pos": "名詞",
+    "exampleJp": "あの店のパンはおいしいです。",
+    "exampleKana": "あのみせのパンはおいしいです。",
+    "exampleZh": "嗰間舖頭嘅麵包好好食。"
+  },
+  {
+    "id": "v28",
+    "category": "地點與交通",
+    "kanji": "病院",
+    "kana": "びょういん",
+    "romaji": "byouin",
+    "meaning": "醫院",
+    "altZh": [
+      "醫院"
+    ],
+    "pos": "名詞",
+    "exampleJp": "病院へ行きました。",
+    "exampleKana": "びょういんへいきました。",
+    "exampleZh": "去咗醫院。"
+  },
+  {
+    "id": "v29",
+    "category": "地點與交通",
+    "kanji": "電車",
+    "kana": "でんしゃ",
+    "romaji": "densha",
+    "meaning": "電車、火車",
+    "altZh": [
+      "電車",
+      "火車"
+    ],
+    "pos": "名詞",
+    "exampleJp": "電車で会社へ行きます。",
+    "exampleKana": "でんしゃでかいしゃへいきます。",
+    "exampleZh": "搭電車返公司。"
+  },
+  {
+    "id": "v30",
+    "category": "地點與交通",
+    "kanji": "右",
+    "kana": "みぎ",
+    "romaji": "migi",
+    "meaning": "右邊",
+    "altZh": [
+      "右",
+      "右邊"
+    ],
+    "pos": "名詞",
+    "exampleJp": "そこを右に曲がってください。",
+    "exampleKana": "そこをみぎにまがってください。",
+    "exampleZh": "請喺嗰度轉右。"
+  },
+  {
+    "id": "v31",
+    "category": "地點與交通",
+    "kanji": "左",
+    "kana": "ひだり",
+    "romaji": "hidari",
+    "meaning": "左邊",
+    "altZh": [
+      "左",
+      "左邊"
+    ],
+    "pos": "名詞",
+    "exampleJp": "銀行は左にあります。",
+    "exampleKana": "ぎんこうはひだりにあります。",
+    "exampleZh": "銀行喺左邊。"
+  },
+  {
+    "id": "v32",
+    "category": "飲食與生活",
+    "kanji": "食べ物",
+    "kana": "たべもの",
+    "romaji": "tabemono",
+    "meaning": "食物",
+    "altZh": [
+      "食物",
+      "嘢食"
+    ],
+    "pos": "名詞",
+    "exampleJp": "日本の食べ物が好きです。",
+    "exampleKana": "にほんのたべものがすきです。",
+    "exampleZh": "我鍾意日本食物。"
+  },
+  {
+    "id": "v33",
+    "category": "飲食與生活",
+    "kanji": "水",
+    "kana": "みず",
+    "romaji": "mizu",
+    "meaning": "水",
+    "altZh": [
+      "水"
+    ],
+    "pos": "名詞",
+    "exampleJp": "冷たい水を飲みます。",
+    "exampleKana": "つめたいみずをのみます。",
+    "exampleZh": "飲凍水。"
+  },
+  {
+    "id": "v34",
+    "category": "飲食與生活",
+    "kanji": "お茶",
+    "kana": "おちゃ",
+    "romaji": "ocha",
+    "meaning": "茶",
+    "altZh": [
+      "茶"
+    ],
+    "pos": "名詞",
+    "exampleJp": "お茶を飲みませんか。",
+    "exampleKana": "おちゃをのみませんか。",
+    "exampleZh": "不如一齊飲杯茶？"
+  },
+  {
+    "id": "v35",
+    "category": "飲食與生活",
+    "kanji": "ご飯",
+    "kana": "ごはん",
+    "romaji": "gohan",
+    "meaning": "飯、餐點",
+    "altZh": [
+      "飯",
+      "白飯",
+      "餐點"
+    ],
+    "pos": "名詞",
+    "exampleJp": "朝ご飯を食べました。",
+    "exampleKana": "あさごはんをたべました。",
+    "exampleZh": "食咗早餐。"
+  },
+  {
+    "id": "v36",
+    "category": "飲食與生活",
+    "kanji": "本",
+    "kana": "ほん",
+    "romaji": "hon",
+    "meaning": "書",
+    "altZh": [
+      "書",
+      "書本"
+    ],
+    "pos": "名詞",
+    "exampleJp": "図書館で本を借ります。",
+    "exampleKana": "としょかんでほんをかります。",
+    "exampleZh": "喺圖書館借書。"
+  },
+  {
+    "id": "v37",
+    "category": "飲食與生活",
+    "kanji": "お金",
+    "kana": "おかね",
+    "romaji": "okane",
+    "meaning": "錢",
+    "altZh": [
+      "錢",
+      "金錢"
+    ],
+    "pos": "名詞",
+    "exampleJp": "お金が足りません。",
+    "exampleKana": "おかねがたりません。",
+    "exampleZh": "唔夠錢。"
+  },
+  {
+    "id": "v38",
+    "category": "飲食與生活",
+    "kanji": "電話",
+    "kana": "でんわ",
+    "romaji": "denwa",
+    "meaning": "電話",
+    "altZh": [
+      "電話"
+    ],
+    "pos": "名詞",
+    "exampleJp": "後で電話をかけます。",
+    "exampleKana": "あとででんわをかけます。",
+    "exampleZh": "一陣打電話俾你。"
+  },
+  {
+    "id": "v39",
+    "category": "飲食與生活",
+    "kanji": "天気",
+    "kana": "てんき",
+    "romaji": "tenki",
+    "meaning": "天氣",
+    "altZh": [
+      "天氣"
+    ],
+    "pos": "名詞",
+    "exampleJp": "明日の天気は晴れです。",
+    "exampleKana": "あしたのてんきははれです。",
+    "exampleZh": "聽日天氣係晴天。"
+  },
+  {
+    "id": "v40",
+    "category": "核心動詞",
+    "kanji": "食べる",
+    "kana": "たべる",
+    "romaji": "taberu",
+    "meaning": "食、吃",
+    "altZh": [
+      "食",
+      "吃"
+    ],
+    "pos": "る動詞",
+    "exampleJp": "毎日パンを食べます。",
+    "exampleKana": "まいにちパンをたべます。",
+    "exampleZh": "每日都食麵包。"
+  },
+  {
+    "id": "v41",
+    "category": "核心動詞",
+    "kanji": "飲む",
+    "kana": "のむ",
+    "romaji": "nomu",
+    "meaning": "飲、喝",
+    "altZh": [
+      "飲",
+      "喝"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "コーヒーを飲みます。",
+    "exampleKana": "コーヒーをのみます。",
+    "exampleZh": "飲咖啡。"
+  },
+  {
+    "id": "v42",
+    "category": "核心動詞",
+    "kanji": "行く",
+    "kana": "いく",
+    "romaji": "iku",
+    "meaning": "去",
+    "altZh": [
+      "去"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "スーパーへ行きます。",
+    "exampleKana": "スーパーへいきます。",
+    "exampleZh": "去超級市場。"
+  },
+  {
+    "id": "v43",
+    "category": "核心動詞",
+    "kanji": "来る",
+    "kana": "くる",
+    "romaji": "kuru",
+    "meaning": "嚟、來",
+    "altZh": [
+      "嚟",
+      "來"
+    ],
+    "pos": "不規則動詞",
+    "exampleJp": "友達が遊びに来ます。",
+    "exampleKana": "ともだちがあそびにきます。",
+    "exampleZh": "朋友嚟玩。"
+  },
+  {
+    "id": "v44",
+    "category": "核心動詞",
+    "kanji": "帰る",
+    "kana": "かえる",
+    "romaji": "kaeru",
+    "meaning": "返去、回家",
+    "altZh": [
+      "返去",
+      "回家",
+      "返屋企"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "もうすぐ国へ帰ります。",
+    "exampleKana": "もうすぐくにへかえります。",
+    "exampleZh": "好快返鄉下／回國。"
+  },
+  {
+    "id": "v45",
+    "category": "核心動詞",
+    "kanji": "見る",
+    "kana": "みる",
+    "romaji": "miru",
+    "meaning": "睇、看",
+    "altZh": [
+      "睇",
+      "看"
+    ],
+    "pos": "る動詞",
+    "exampleJp": "写真をみんなで見ます。",
+    "exampleKana": "しゃしんをみんなでみます。",
+    "exampleZh": "大家一齊睇相。"
+  },
+  {
+    "id": "v46",
+    "category": "核心動詞",
+    "kanji": "聞く",
+    "kana": "きく",
+    "romaji": "kiku",
+    "meaning": "聽、問",
+    "altZh": [
+      "聽",
+      "問"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "よく音楽を聞きます。",
+    "exampleKana": "よくおんがくをききます。",
+    "exampleZh": "成日聽音樂。"
+  },
+  {
+    "id": "v47",
+    "category": "核心動詞",
+    "kanji": "読む",
+    "kana": "よむ",
+    "romaji": "yomu",
+    "meaning": "讀、閱讀",
+    "altZh": [
+      "讀",
+      "閱讀",
+      "睇書"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "毎朝新聞を読みます。",
+    "exampleKana": "まいあさしんぶんをよみます。",
+    "exampleZh": "每日朝早睇報紙。"
+  },
+  {
+    "id": "v48",
+    "category": "核心動詞",
+    "kanji": "書く",
+    "kana": "かく",
+    "romaji": "kaku",
+    "meaning": "寫",
+    "altZh": [
+      "寫"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "ここに名前を書いてください。",
+    "exampleKana": "ここになまえをかいてください。",
+    "exampleZh": "請喺呢度寫低個名。"
+  },
+  {
+    "id": "v49",
+    "category": "核心動詞",
+    "kanji": "話す",
+    "kana": "はなす",
+    "romaji": "hanasu",
+    "meaning": "講、說話",
+    "altZh": [
+      "講",
+      "說話",
+      "講嘢"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "ゆっくり話してください。",
+    "exampleKana": "ゆっくりはなしてください。",
+    "exampleZh": "請講慢啲。"
+  },
+  {
+    "id": "v50",
+    "category": "核心動詞",
+    "kanji": "買う",
+    "kana": "かう",
+    "romaji": "kau",
+    "meaning": "買",
+    "altZh": [
+      "買"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "新しいかばんを買いました。",
+    "exampleKana": "あたらしいかばんをかいました。",
+    "exampleZh": "買咗個新袋。"
+  },
+  {
+    "id": "v51",
+    "category": "核心動詞",
+    "kanji": "勉強する",
+    "kana": "べんきょうする",
+    "romaji": "benkyou suru",
+    "meaning": "溫習、學習",
+    "altZh": [
+      "學習",
+      "溫習",
+      "讀書"
+    ],
+    "pos": "する動詞",
+    "exampleJp": "日本語を勉強しています。",
+    "exampleKana": "にほんごをべんきょうしています。",
+    "exampleZh": "而家學緊日文。"
+  },
+  {
+    "id": "v52",
+    "category": "核心動詞",
+    "kanji": "起きる",
+    "kana": "おきる",
+    "romaji": "okiru",
+    "meaning": "起身、起床",
+    "altZh": [
+      "起身",
+      "起床"
+    ],
+    "pos": "る動詞",
+    "exampleJp": "今朝は六時に起きました。",
+    "exampleKana": "けさはろくじにおきました。",
+    "exampleZh": "今朝六點起身。"
+  },
+  {
+    "id": "v53",
+    "category": "核心動詞",
+    "kanji": "寝る",
+    "kana": "ねる",
+    "romaji": "neru",
+    "meaning": "瞓覺、睡覺",
+    "altZh": [
+      "瞓覺",
+      "睡覺"
+    ],
+    "pos": "る動詞",
+    "exampleJp": "十一時に寝ます。",
+    "exampleKana": "じゅういちじにねます。",
+    "exampleZh": "十一點瞓覺。"
+  },
+  {
+    "id": "v54",
+    "category": "核心動詞",
+    "kanji": "分かる",
+    "kana": "わかる",
+    "romaji": "wakaru",
+    "meaning": "明白、懂",
+    "altZh": [
+      "明白",
+      "懂",
+      "識"
+    ],
+    "pos": "う動詞",
+    "exampleJp": "日本語が少し分かります。",
+    "exampleKana": "にほんごがすこしわかります。",
+    "exampleZh": "識少少日文。"
+  },
+  {
+    "id": "v55",
+    "category": "常用形容詞",
+    "kanji": "大きい",
+    "kana": "おおきい",
+    "romaji": "ookii",
+    "meaning": "大",
+    "altZh": [
+      "大"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "大きい犬がいます。",
+    "exampleKana": "おおきいいぬがいます。",
+    "exampleZh": "有一隻大狗。"
+  },
+  {
+    "id": "v56",
+    "category": "常用形容詞",
+    "kanji": "小さい",
+    "kana": "ちいさい",
+    "romaji": "chiisai",
+    "meaning": "細、小",
+    "altZh": [
+      "細",
+      "小"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "小さいかばんが欲しいです。",
+    "exampleKana": "ちいさいかばんがほしいです。",
+    "exampleZh": "想要個細袋。"
+  },
+  {
+    "id": "v57",
+    "category": "常用形容詞",
+    "kanji": "新しい",
+    "kana": "あたらしい",
+    "romaji": "atarashii",
+    "meaning": "新",
+    "altZh": [
+      "新",
+      "新的"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "新しい靴を買いました。",
+    "exampleKana": "あたらしいくつをかいました。",
+    "exampleZh": "買咗對新鞋。"
+  },
+  {
+    "id": "v58",
+    "category": "常用形容詞",
+    "kanji": "古い",
+    "kana": "ふるい",
+    "romaji": "furui",
+    "meaning": "舊、古老",
+    "altZh": [
+      "舊",
+      "古老"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "これは古いお寺です。",
+    "exampleKana": "これはふるいおてらです。",
+    "exampleZh": "呢間係古老寺廟。"
+  },
+  {
+    "id": "v59",
+    "category": "常用形容詞",
+    "kanji": "高い",
+    "kana": "たかい",
+    "romaji": "takai",
+    "meaning": "貴、高",
+    "altZh": [
+      "貴",
+      "高"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "この時計はとても高いです。",
+    "exampleKana": "このとけいはとてもたかいです。",
+    "exampleZh": "呢隻錶好貴。"
+  },
+  {
+    "id": "v60",
+    "category": "常用形容詞",
+    "kanji": "安い",
+    "kana": "やすい",
+    "romaji": "yasui",
+    "meaning": "平、便宜",
+    "altZh": [
+      "平",
+      "便宜"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "この店は安くておいしいです。",
+    "exampleKana": "このみせはやすくておいしいです。",
+    "exampleZh": "呢間舖頭又平又好食。"
+  },
+  {
+    "id": "v61",
+    "category": "常用形容詞",
+    "kanji": "おいしい",
+    "kana": "おいしい",
+    "romaji": "oishii",
+    "meaning": "好食、美味",
+    "altZh": [
+      "好食",
+      "美味",
+      "好吃"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "このラーメンはおいしいです。",
+    "exampleKana": "このラーメンはおいしいです。",
+    "exampleZh": "呢碗拉麵好好食。"
+  },
+  {
+    "id": "v62",
+    "category": "常用形容詞",
+    "kanji": "楽しい",
+    "kana": "たのしい",
+    "romaji": "tanoshii",
+    "meaning": "開心、有趣",
+    "altZh": [
+      "開心",
+      "有趣",
+      "愉快"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "旅行はとても楽しかったです。",
+    "exampleKana": "りょこうはとてもたのしかったです。",
+    "exampleZh": "旅行好開心。"
+  },
+  {
+    "id": "v63",
+    "category": "常用形容詞",
+    "kanji": "難しい",
+    "kana": "むずかしい",
+    "romaji": "muzukashii",
+    "meaning": "難、困難",
+    "altZh": [
+      "難",
+      "困難"
+    ],
+    "pos": "い形容詞",
+    "exampleJp": "漢字は少し難しいです。",
+    "exampleKana": "かんじはすこしむずかしいです。",
+    "exampleZh": "漢字有少少難。"
+  },
+  {
+    "id": "v64",
+    "category": "常用形容詞",
+    "kanji": "きれい",
+    "kana": "きれい",
+    "romaji": "kirei",
+    "meaning": "靚、乾淨",
+    "altZh": [
+      "靚",
+      "美麗",
+      "乾淨",
+      "漂亮"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "部屋がとてもきれいです。",
+    "exampleKana": "へやがとてもきれいです。",
+    "exampleZh": "間房好乾淨。"
+  },
+  {
+    "id": "v65",
+    "category": "常用形容詞",
+    "kanji": "静か",
+    "kana": "しずか",
+    "romaji": "shizuka",
+    "meaning": "安靜",
+    "altZh": [
+      "安靜",
+      "靜"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "ここは静かな町です。",
+    "exampleKana": "ここはしずかなまちです。",
+    "exampleZh": "呢度係一個安靜嘅小鎮。"
+  },
+  {
+    "id": "v66",
+    "category": "常用形容詞",
+    "kanji": "元気",
+    "kana": "げんき",
+    "romaji": "genki",
+    "meaning": "精神、健康",
+    "altZh": [
+      "精神",
+      "健康",
+      "有活力"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "お元気ですか。",
+    "exampleKana": "おげんきですか。",
+    "exampleZh": "你好嗎？"
+  },
+  {
+    "id": "v67",
+    "category": "常用形容詞",
+    "kanji": "好き",
+    "kana": "すき",
+    "romaji": "suki",
+    "meaning": "鍾意、喜歡",
+    "altZh": [
+      "鍾意",
+      "喜歡"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "私は音楽が好きです。",
+    "exampleKana": "わたしはおんがくがすきです。",
+    "exampleZh": "我鍾意音樂。"
+  },
+  {
+    "id": "v68",
+    "category": "常用形容詞",
+    "kanji": "上手",
+    "kana": "じょうず",
+    "romaji": "jouzu",
+    "meaning": "叻、擅長",
+    "altZh": [
+      "叻",
+      "擅長",
+      "拿手"
+    ],
+    "pos": "な形容詞",
+    "exampleJp": "日本語が上手ですね。",
+    "exampleKana": "にほんごがじょうずですね。",
+    "exampleZh": "你日文講得好叻喎。"
+  }
+]

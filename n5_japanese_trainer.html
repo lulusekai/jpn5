@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="單一 HTML 離線 JLPT N5 日文學習與雙向測驗模版，支援生字詞卡、核心句式文法、雙向默寫、句式重組及 TTS/ASR 桌面版語音接口。" />
+  <title>JLPT N5 日文學習與雙向測驗模版（單檔離線版）</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ede6;
+      --border: #ddd8cc;
+      --text: #1f2328;
+      --muted: #5c636a;
+      --primary: #26466d;
+      --primary-hover: #1c3554;
+      --primary-fg: #ffffff;
+      --accent: #b8443a;
+      --success: #1f7a4c;
+      --warning: #a36200;
+      --error: #b83232;
+      --shadow: 0 2px 10px rgba(31, 35, 40, 0.05);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #14171c;
+      --surface: #1d2128;
+      --surface-alt: #252b34;
+      --border: #323946;
+      --text: #edf0f4;
+      --muted: #9aa3b0;
+      --primary: #5e8fc7;
+      --primary-hover: #74a1d6;
+      --primary-fg: #0e141c;
+      --accent: #e06b60;
+      --success: #45b97c;
+      --warning: #e0a545;
+      --error: #e66464;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", "Hiragino Sans", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-n5 {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin: 0; font-size: 12px; color: var(--muted); }
+
+    .header-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .pill.btn { cursor: pointer; transition: border-color 0.15s ease; }
+    .pill.btn:hover { border-color: var(--primary); color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--warning); }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--error); }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--primary); color: var(--text); }
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .hidden { display: none !important; }
+
+    select, input[type="text"], textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { color: var(--error); }
+    .btn-danger:hover { border-color: var(--error); }
+    .btn-success { border-color: var(--success); color: var(--success); background: var(--bg); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Flashcard */
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, transform 0.15s ease;
+      user-select: none;
+    }
+    .flashcard:hover { border-color: var(--primary); }
+    .flashcard:active { transform: scale(0.995); }
+    .fc-body { text-align: center; padding: 24px 0; }
+    .jp-huge { font-size: clamp(30px, 5vw, 48px); font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+    .kana-sub { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+    .romaji-sub { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-top: 4px; }
+    .meaning-lg { font-size: 22px; font-weight: 700; color: var(--primary); margin-top: 10px; }
+    .example-box {
+      max-width: 560px;
+      margin: 16px auto 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .fc-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); color: var(--muted); font-size: 12px; font-weight: 600; }
+    tr:hover td { background: var(--bg); }
+
+    /* Grammar Split */
+    .grid-grammar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .grid-grammar { grid-template-columns: 5fr 7fr; }
+    }
+    .grammar-list { display: flex; flex-direction: column; gap: 6px; max-height: 540px; overflow-y: auto; }
+    .grammar-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .grammar-item:hover { background: var(--bg); border-color: var(--border); }
+    .grammar-item.active { background: var(--bg); border-color: var(--primary); }
+
+    /* Quiz Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .progress-track { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-btn:hover { border-color: var(--primary); }
+    .choice-btn.selected { border: 2px solid var(--primary); }
+
+    .feedback {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .feedback.ok { border-color: var(--success); }
+    .feedback.err { border-color: var(--error); }
+
+    .scramble-tray {
+      min-height: 58px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.picked { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .chip:disabled { opacity: 0.35; cursor: default; }
+
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .muted { color: var(--muted); }
+    .text-ok { color: var(--success); }
+    .text-warn { color: var(--warning); }
+    .text-err { color: var(--error); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-row">
+          <span class="badge-n5">JLPT N5</span>
+          <h1>日文學習與雙向測驗模版</h1>
+        </div>
+        <p class="subtitle">100% 單檔離線 HTML · 生字詞卡・句式文法・雙向默寫測驗・預留桌面版 SAPI / ASR 語音接口</p>
+      </div>
+      <div class="header-stats">
+        <span class="pill">已掌握 <strong id="stat-mastered">0 / 0</strong></span>
+        <span class="pill">錯題本 <strong id="stat-wrong" class="text-err">0</strong></span>
+        <button type="button" class="pill btn" onclick="switchTab('speech')" title="語音狀態">
+          <span id="speech-dot" class="dot"></span>
+          <span id="speech-badge-text">語音檢查中</span>
+        </button>
+        <button type="button" class="pill btn" onclick="toggleTheme()" id="btn-theme">深色模式</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="功能選單">
+      <button type="button" class="nav-tab active" data-tab="vocab" onclick="switchTab('vocab')">學習生字</button>
+      <button type="button" class="nav-tab" data-tab="grammar" onclick="switchTab('grammar')">句式文法</button>
+      <button type="button" class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">雙向測驗</button>
+      <button type="button" class="nav-tab" data-tab="speech" onclick="switchTab('speech')">發音測試 (TTS/ASR)</button>
+      <button type="button" class="nav-tab" data-tab="data" onclick="switchTab('data')">詞庫與桌面版接口</button>
+    </nav>
+
+    <!-- TAB 1: VOCAB -->
+    <section id="tab-vocab" class="tab-panel stack">
+      <div class="panel row-between">
+        <div class="row">
+          <select id="vocab-category" onchange="onVocabFilterChange()"></select>
+          <input id="vocab-search" type="text" oninput="onVocabFilterChange()" placeholder="搜尋日文、假名、羅馬音或中文..." style="min-width: 220px;" />
+        </div>
+        <div class="row">
+          <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+            <input id="toggle-furigana" type="checkbox" checked onchange="renderVocabView()" /> 顯示假名
+          </label>
+          <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+            <input id="toggle-romaji" type="checkbox" checked onchange="renderVocabView()" /> 羅馬音
+          </label>
+          <div class="row" style="gap:4px;">
+            <button id="view-btn-card" type="button" class="btn btn-sm btn-primary" onclick="setVocabViewMode('card')">詞卡</button>
+            <button id="view-btn-list" type="button" class="btn btn-sm" onclick="setVocabViewMode('list')">總表</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocab-card-view" class="stack">
+        <div class="row-between" style="font-size:12px; color:var(--muted); padding:0 4px;">
+          <span id="vocab-counter">第 1 / 1 張</span>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="shuffleVocabOrder()">隨機打亂</button>
+            <button type="button" class="btn btn-sm" id="btn-front-mode" onclick="toggleCardFrontSide()">正面：日文</button>
+          </div>
+        </div>
+
+        <div id="flashcard" class="flashcard" onclick="flipFlashcard()">
+          <div class="row-between">
+            <div class="row">
+              <span id="fc-category" class="tag">分類</span>
+              <span id="fc-pos" class="tag">詞性</span>
+            </div>
+            <span id="fc-side-label" class="muted" style="font-size:12px;">點擊翻面（空白鍵）</span>
+          </div>
+
+          <div id="fc-body" class="fc-body"></div>
+
+          <div class="fc-footer" onclick="event.stopPropagation()">
+            <div class="row">
+              <button type="button" class="btn btn-sm" onclick="speakCurrentVocab(1.0)">▶ 朗讀 (正常)</button>
+              <button type="button" class="btn btn-sm" onclick="speakCurrentVocab(0.7)">慢速 0.7x</button>
+            </div>
+            <div class="row">
+              <button id="btn-mark-mastered" type="button" class="btn btn-sm" onclick="toggleMasteredCurrent()">標記已掌握</button>
+              <button type="button" class="btn btn-sm" onclick="sendCurrentVocabToSpeech()">跟讀測試 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <button type="button" class="btn" onclick="stepVocab(-1)">← 上一個</button>
+          <button type="button" class="btn btn-primary" onclick="flipFlashcard()">翻看答案</button>
+          <button type="button" class="btn" onclick="stepVocab(1)">下一個 →</button>
+        </div>
+      </div>
+
+      <div id="vocab-list-view" class="panel hidden" style="padding:0; overflow:hidden;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日文</th>
+                <th>平假名 / 羅馬音</th>
+                <th>中文意思</th>
+                <th>分類・詞性</th>
+                <th style="text-align:right;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GRAMMAR -->
+    <section id="tab-grammar" class="tab-panel hidden">
+      <div class="grid-grammar">
+        <div class="panel stack" style="gap:10px;">
+          <div class="row-between" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
+            <strong style="font-size:13px;">N5 核心句式 (<span id="grammar-count">0</span>)</strong>
+            <button type="button" class="btn btn-sm btn-primary" onclick="startGrammarQuickQuiz()">句式測驗 →</button>
+          </div>
+          <div id="grammar-list" class="grammar-list"></div>
+        </div>
+        <div id="grammar-detail" class="panel stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden stack">
+      <div id="quiz-setup" class="panel stack">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:16px;">設定測驗模式</h2>
+          <p class="subtitle">支援日文→中文、中文→寫返日文（直接打假名、漢字或羅馬音自動轉假名）、句式助詞填空同句子重組。</p>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="quiz-type">測驗類型</label>
+            <select id="quiz-type" onchange="syncQuizSetupOptions()">
+              <option value="vocab">生字測驗（單詞）</option>
+              <option value="grammar-fill">句式文法填空（助詞／變形）</option>
+              <option value="sentence-scramble">句式重組（排列成正確日文句）</option>
+              <option value="mixed">綜合混合測驗（生字＋文法）</option>
+            </select>
+          </div>
+          <div class="field" id="quiz-dir-wrap">
+            <label for="quiz-direction">出題方向（來回切換）</label>
+            <select id="quiz-direction">
+              <option value="both">雙向隨機（日⇄中）</option>
+              <option value="jp2zh">日文 → 中文意思</option>
+              <option value="zh2jp">中文意思 → 寫返日文</option>
+              <option value="audio2zh">聽力朗讀 → 中文意思</option>
+            </select>
+          </div>
+          <div class="field" id="quiz-input-wrap">
+            <label for="quiz-answer-mode">作答方式</label>
+            <select id="quiz-answer-mode">
+              <option value="type">默寫輸入（支援羅馬音轉假名）</option>
+              <option value="choice">四選一選擇題</option>
+            </select>
+          </div>
+          <div class="field" id="quiz-cat-wrap">
+            <label for="quiz-category">題庫範圍</label>
+            <select id="quiz-category"></select>
+          </div>
+          <div class="field">
+            <label for="quiz-count">題數</label>
+            <select id="quiz-count">
+              <option value="5">5 題（快測）</option>
+              <option value="10" selected>10 題（標準）</option>
+              <option value="20">20 題（強化）</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" style="padding:10px 16px;" onclick="startQuiz()">開始測驗</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-arena" class="panel stack hidden">
+        <div class="row-between" style="padding-bottom:10px; border-bottom:1px solid var(--border);">
+          <div class="row">
+            <strong id="quiz-progress-text" style="font-size:13px;">第 1 / 10 題</strong>
+            <span id="quiz-mode-badge" class="tag">模式</span>
+          </div>
+          <div class="row">
+            <span style="font-size:12px;" class="muted">得分：<strong id="quiz-score-live" style="color:var(--text);">0</strong></span>
+            <button type="button" class="btn btn-sm" onclick="exitQuiz()">結束</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="quiz-progress-bar" class="progress-fill" style="width:10%;"></div></div>
+        <div id="quiz-question-box"></div>
+        <div id="quiz-feedback" class="feedback hidden"></div>
+        <div class="row-between">
+          <button id="quiz-hint-btn" type="button" class="btn btn-sm" onclick="showQuizHint()">提示一下</button>
+          <div class="row">
+            <button id="quiz-submit-btn" type="button" class="btn btn-primary" onclick="submitCurrentAnswer()">提交答案</button>
+            <button id="quiz-next-btn" type="button" class="btn btn-primary hidden" onclick="nextQuizQuestion()">下一題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="panel stack hidden"></div>
+    </section>
+
+    <!-- TAB 4: SPEECH -->
+    <section id="tab-speech" class="tab-panel hidden stack">
+      <div class="panel stack" style="gap:12px;">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:15px;">語音引擎與發音測試（預留桌面版 SAPI / ASR 接口）</h2>
+            <p class="subtitle">本機開 Edge / Chrome 即刻試用到瀏覽器日文 TTS 及咪高峰 ASR；將來封裝為 Windows 桌面版時，注入 <code>window.DESKTOP_SPEECH_API</code> 即可切換至原生 SAPI 或離線 Whisper。</p>
+          </div>
+          <span id="speech-adapter-pill" class="tag">adapter: web-speech</span>
+        </div>
+        <div class="grid-3" style="padding-top:10px; border-top:1px solid var(--border);">
+          <div class="field">
+            <label for="tts-voice-select">TTS 日文語音</label>
+            <select id="tts-voice-select"><option value="">系統預設 (ja-JP)</option></select>
+          </div>
+          <div class="field">
+            <label for="tts-rate">朗讀語速：<strong id="tts-rate-val">0.90x</strong></label>
+            <input id="tts-rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9" oninput="document.getElementById('tts-rate-val').textContent = Number(this.value).toFixed(2)+'x'" />
+          </div>
+          <div class="field">
+            <label>目前環境支援度</label>
+            <div id="speech-capabilities" class="row"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div class="row-between">
+          <div class="row">
+            <button type="button" id="sp-src-vocab" class="btn btn-sm btn-primary" onclick="setSpeechSource('vocab')">生字跟讀</button>
+            <button type="button" id="sp-src-sentence" class="btn btn-sm" onclick="setSpeechSource('sentence')">句式例句跟讀</button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="pickRandomSpeechPrompt()">換下一句 ↻</button>
+        </div>
+
+        <div id="speech-prompt-card" class="example-box" style="max-width:none; margin:0; text-align:center; padding:22px;"></div>
+
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn" onclick="playSpeechPrompt(1.0)">▶ 聽示範發音</button>
+          <button type="button" class="btn" onclick="playSpeechPrompt(0.7)">慢速示範 0.7x</button>
+          <button id="btn-asr-record" type="button" class="btn btn-primary" onclick="toggleASRRecording()">● 開始錄音跟讀 (ASR)</button>
+        </div>
+
+        <div class="example-box" style="max-width:none; margin:0;">
+          <div class="row-between" style="font-size:12px; margin-bottom:8px;">
+            <strong class="muted">語音辨識結果與比對</strong>
+            <span id="asr-status-text" class="muted">待命中</span>
+          </div>
+          <div id="asr-transcript-display" class="muted">按下「開始錄音跟讀」，讀出上方日文，系統會即時比對文字與假名相似度。</div>
+          <div class="row" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <input id="asr-sim-input" type="text" style="flex:1; min-width:200px;" placeholder="無咪高峰時可喺度輸入文字模擬 ASR 比對評分..." />
+            <button type="button" class="btn btn-sm" onclick="evaluateSimulatedASR()">測試比對邏輯</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DATA & DESKTOP BRIDGE -->
+    <section id="tab-data" class="tab-panel hidden stack">
+      <div class="grid-2">
+        <div class="panel stack" style="gap:12px;">
+          <h2 style="margin:0; font-size:15px;">詞庫匯入／匯出（擴充完整 800 字用）</h2>
+          <p class="subtitle">所有生字同句式集中喺本檔 <code>DEFAULT_VOCAB</code> 與 <code>DEFAULT_GRAMMAR</code>，隨時匯出 JSON 或貼上新字庫追加。</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportDataJSON()">匯出目前詞庫 JSON</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetProgress()">重設進度與錯題本</button>
+          </div>
+          <div class="field">
+            <label for="json-import-area">貼上自訂生字 JSON 陣列以追加詞庫：</label>
+            <textarea id="json-import-area" rows="4" placeholder='[{"id":"v999","category":"自訂","kanji":"桜","kana":"さくら","romaji":"sakura","meaning":"櫻花","pos":"名詞","exampleJp":"桜がきれいです。","exampleKana":"さくらがきれいです。","exampleZh":"櫻花好靚。"}]'></textarea>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="importVocabJSON()">追加到現有詞庫</button>
+            <span id="import-status" class="muted" style="font-size:12px;"></span>
+          </div>
+        </div>
+
+        <div class="panel stack" style="gap:12px;">
+          <h2 style="margin:0; font-size:15px;">升級 Desktop 版本對接藍圖 (SAPI / Whisper)</h2>
+          <p class="subtitle">未來用 <strong>Python PyWebView</strong>、<strong>Electron</strong> 或 <strong>C# WebView2</strong> 載入呢個 HTML 時，只要注入以下橋接物件，唔使改 UI 即刻轉用原生 Windows SAPI 同離線 ASR：</p>
+          <pre>window.DESKTOP_SPEECH_API = {
+  // 呼叫 Windows SAPI.SpVoice 或 edge-tts
+  speak: async (text, { lang, rate, voice }) =&gt; { ... },
+  // 呼叫本地 Whisper / Vosk / Windows Speech
+  recognize: async ({ lang, expected }) =&gt; ({
+    transcript: "たべます",
+    confidence: 0.94
+  })
+};</pre>
+          <div style="font-size:12px;" class="muted">
+            目前內建範圍：<strong id="data-summary-counts" style="color:var(--text);"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack" style="gap:10px;">
+        <div class="row-between">
+          <strong style="font-size:14px;">錯題本清單</strong>
+          <button type="button" class="btn btn-sm btn-primary" onclick="startWrongItemsQuiz()">即刻重測錯題</button>
+        </div>
+        <div id="wrong-bank-list" style="font-size:12px;" class="muted"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. JLPT N5 STARTER DATA BANK
+    // =========================================================================
+    const DEFAULT_VOCAB = [
+      { id: "v01", category: "寒暄與日常", kanji: "おはようございます", kana: "おはようございます", romaji: "ohayou gozaimasu", meaning: "早安、早晨", altZh: ["早晨", "早安"], pos: "寒暄語", exampleJp: "先生、おはようございます。", exampleKana: "せんせい、おはようございます。", exampleZh: "老師，早晨。" },
+      { id: "v02", category: "寒暄與日常", kanji: "ありがとうございます", kana: "ありがとうございます", romaji: "arigatou gozaimasu", meaning: "多謝、謝謝", altZh: ["多謝", "謝謝", "唔該"], pos: "寒暄語", exampleJp: "手伝ってくれて、ありがとうございます。", exampleKana: "てつだってくれて、ありがとうございます。", exampleZh: "多謝你幫手。" },
+      { id: "v03", category: "寒暄與日常", kanji: "すみません", kana: "すみません", romaji: "sumimasen", meaning: "唔好意思、對唔住、借過", altZh: ["唔好意思", "對唔住", "抱歉", "請問"], pos: "寒暄語", exampleJp: "すみません、駅はどこですか。", exampleKana: "すみません、えきはどこですか。", exampleZh: "唔好意思，請問車站在哪裡？" },
+      { id: "v04", category: "寒暄與日常", kanji: "はじめまして", kana: "はじめまして", romaji: "hajimemashite", meaning: "初次見面", altZh: ["初次見面"], pos: "寒暄語", exampleJp: "はじめまして、リーです。", exampleKana: "はじめまして、リーです。", exampleZh: "初次見面，我係李。" },
+      { id: "v05", category: "寒暄與日常", kanji: "お願いします", kana: "おねがいします", romaji: "onegaishimasu", meaning: "拜託、唔該", altZh: ["拜託", "唔該", "請"], pos: "寒暄語", exampleJp: "水を一つお願いします。", exampleKana: "みずをひとつおねがいします。", exampleZh: "唔該要一杯水。" },
+      { id: "v06", category: "寒暄與日常", kanji: "大丈夫", kana: "だいじょうぶ", romaji: "daijoubu", meaning: "無問題、唔緊要、沒關係", altZh: ["無問題", "沒關係", "唔緊要", "可以"], pos: "な形容詞", exampleJp: "ええ、大丈夫ですよ。", exampleKana: "ええ、だいじょうぶですよ。", exampleZh: "係呀，無問題。" },
+      { id: "v07", category: "寒暄與日常", kanji: "分かりました", kana: "わかりました", romaji: "wakarimashita", meaning: "明白、知道咗", altZh: ["明白", "知道了", "明"], pos: "常用句", exampleJp: "はい、分かりました。", exampleKana: "はい、わかりました。", exampleZh: "好，明白了。" },
+
+      { id: "v08", category: "人物與代詞", kanji: "私", kana: "わたし", romaji: "watashi", meaning: "我", altZh: ["我"], pos: "代名詞", exampleJp: "私は学生です。", exampleKana: "わたしはがくせいです。", exampleZh: "我係學生。" },
+      { id: "v09", category: "人物與代詞", kanji: "友達", kana: "ともだち", romaji: "tomodachi", meaning: "朋友", altZh: ["朋友"], pos: "名詞", exampleJp: "友達と映画を見ます。", exampleKana: "ともだちとえいがをみます。", exampleZh: "同朋友睇戲。" },
+      { id: "v10", category: "人物與代詞", kanji: "先生", kana: "せんせい", romaji: "sensei", meaning: "老師", altZh: ["老師", "教師"], pos: "名詞", exampleJp: "田中さんは日本語の先生です。", exampleKana: "たなかさんはにほんごのせんせいです。", exampleZh: "田中先生係日文老師。" },
+      { id: "v11", category: "人物與代詞", kanji: "学生", kana: "がくせい", romaji: "gakusei", meaning: "學生", altZh: ["學生"], pos: "名詞", exampleJp: "私は大学の学生です。", exampleKana: "わたしはだいがくのがくせいです。", exampleZh: "我係大學生。" },
+      { id: "v12", category: "人物與代詞", kanji: "家族", kana: "かぞく", romaji: "kazoku", meaning: "家人、家庭", altZh: ["家人", "家庭", "屋企人"], pos: "名詞", exampleJp: "家族は四人です。", exampleKana: "かぞくはよにんです。", exampleZh: "屋企有四個人。" },
+      { id: "v13", category: "人物與代詞", kanji: "人", kana: "ひと", romaji: "hito", meaning: "人", altZh: ["人"], pos: "名詞", exampleJp: "あの人は誰ですか。", exampleKana: "あのひとはだれですか。", exampleZh: "嗰個人係邊個？" },
+      { id: "v14", category: "人物與代詞", kanji: "子供", kana: "こども", romaji: "kodomo", meaning: "小朋友、孩子", altZh: ["小朋友", "孩子", "細路"], pos: "名詞", exampleJp: "公園に子供がいます。", exampleKana: "こうえんにこどもがいます。", exampleZh: "公園有小朋友。" },
+
+      { id: "v15", category: "時間與數字", kanji: "今日", kana: "きょう", romaji: "kyou", meaning: "今日、今天", altZh: ["今日", "今天"], pos: "名詞", exampleJp: "今日はいい天気ですね。", exampleKana: "きょうはいいてんきですね。", exampleZh: "今日天氣真好。" },
+      { id: "v16", category: "時間與數字", kanji: "明日", kana: "あした", romaji: "ashita", meaning: "聽日、明天", altZh: ["聽日", "明天"], pos: "名詞", exampleJp: "明日、東京へ行きます。", exampleKana: "あした、とうきょうへいきます。", exampleZh: "聽日去東京。" },
+      { id: "v17", category: "時間與數字", kanji: "昨日", kana: "きのう", romaji: "kinou", meaning: "尋日、昨天", altZh: ["尋日", "昨天"], pos: "名詞", exampleJp: "昨日、本を読みました。", exampleKana: "きのう、ほんをよみました。", exampleZh: "尋日睇咗書。" },
+      { id: "v18", category: "時間與數字", kanji: "今", kana: "いま", romaji: "ima", meaning: "而家、現在", altZh: ["而家", "現在"], pos: "名詞", exampleJp: "今、何時ですか。", exampleKana: "いま、なんじですか。", exampleZh: "而家幾點？" },
+      { id: "v19", category: "時間與數字", kanji: "毎日", kana: "まいにち", romaji: "mainichi", meaning: "每日、每天", altZh: ["每日", "每天"], pos: "名詞", exampleJp: "毎日日本語を勉強します。", exampleKana: "まいにちにほんごをべんきょうします。", exampleZh: "每日都學日文。" },
+      { id: "v20", category: "時間與數字", kanji: "朝", kana: "あさ", romaji: "asa", meaning: "朝早、早上", altZh: ["朝早", "早上", "早晨"], pos: "名詞", exampleJp: "朝、七時に起きます。", exampleKana: "あさ、しちじにおきます。", exampleZh: "朝早七點起身。" },
+      { id: "v21", category: "時間與數字", kanji: "夜", kana: "よる", romaji: "yoru", meaning: "夜晚、晚上", altZh: ["夜晚", "晚上"], pos: "名詞", exampleJp: "夜、テレビを見ます。", exampleKana: "よる、テレビをみます。", exampleZh: "夜晚睇電視。" },
+      { id: "v22", category: "時間與數字", kanji: "時間", kana: "じかん", romaji: "jikan", meaning: "時間", altZh: ["時間"], pos: "名詞", exampleJp: "時間がありません。", exampleKana: "じかんがありません。", exampleZh: "無時間。" },
+
+      { id: "v23", category: "地點與交通", kanji: "駅", kana: "えき", romaji: "eki", meaning: "車站", altZh: ["車站"], pos: "名詞", exampleJp: "駅まで歩きます。", exampleKana: "えきまであるきます。", exampleZh: "行路去車站。" },
+      { id: "v24", category: "地點與交通", kanji: "学校", kana: "がっこう", romaji: "gakkou", meaning: "學校", altZh: ["學校"], pos: "名詞", exampleJp: "学校は九時に始まります。", exampleKana: "がっこうはくじにはじまります。", exampleZh: "學校九點開始。" },
+      { id: "v25", category: "地點與交通", kanji: "会社", kana: "かいしゃ", romaji: "kaisha", meaning: "公司", altZh: ["公司"], pos: "名詞", exampleJp: "父は会社で働いています。", exampleKana: "ちちはかいしゃではたらいています。", exampleZh: "爸爸喺公司返工。" },
+      { id: "v26", category: "地點與交通", kanji: "家", kana: "いえ", romaji: "ie", meaning: "屋企、家、房子", altZh: ["屋企", "家", "房子"], pos: "名詞", exampleJp: "六時に家へ帰ります。", exampleKana: "ろくじにいえへかえります。", exampleZh: "六點返屋企。" },
+      { id: "v27", category: "地點與交通", kanji: "店", kana: "みせ", romaji: "mise", meaning: "舖頭、商店", altZh: ["舖頭", "商店", "店"], pos: "名詞", exampleJp: "あの店のパンはおいしいです。", exampleKana: "あのみせのパンはおいしいです。", exampleZh: "嗰間舖頭嘅麵包好好食。" },
+      { id: "v28", category: "地點與交通", kanji: "病院", kana: "びょういん", romaji: "byouin", meaning: "醫院", altZh: ["醫院"], pos: "名詞", exampleJp: "病院へ行きました。", exampleKana: "びょういんへいきました。", exampleZh: "去咗醫院。" },
+      { id: "v29", category: "地點與交通", kanji: "電車", kana: "でんしゃ", romaji: "densha", meaning: "電車、火車", altZh: ["電車", "火車"], pos: "名詞", exampleJp: "電車で会社へ行きます。", exampleKana: "でんしゃでかいしゃへいきます。", exampleZh: "搭電車返公司。" },
+      { id: "v30", category: "地點與交通", kanji: "右", kana: "みぎ", romaji: "migi", meaning: "右邊", altZh: ["右", "右邊"], pos: "名詞", exampleJp: "そこを右に曲がってください。", exampleKana: "そこをみぎにまがってください。", exampleZh: "請喺嗰度轉右。" },
+      { id: "v31", category: "地點與交通", kanji: "左", kana: "ひだり", romaji: "hidari", meaning: "左邊", altZh: ["左", "左邊"], pos: "名詞", exampleJp: "銀行は左にあります。", exampleKana: "ぎんこうはひだりにあります。", exampleZh: "銀行喺左邊。" },
+
+      { id: "v32", category: "飲食與生活", kanji: "食べ物", kana: "たべもの", romaji: "tabemono", meaning: "食物", altZh: ["食物", "嘢食"], pos: "名詞", exampleJp: "日本の食べ物が好きです。", exampleKana: "にほんのたべものがすきです。", exampleZh: "我鍾意日本食物。" },
+      { id: "v33", category: "飲食與生活", kanji: "水", kana: "みず", romaji: "mizu", meaning: "水", altZh: ["水"], pos: "名詞", exampleJp: "冷たい水を飲みます。", exampleKana: "つめたいみずをのみます。", exampleZh: "飲凍水。" },
+      { id: "v34", category: "飲食與生活", kanji: "お茶", kana: "おちゃ", romaji: "ocha", meaning: "茶", altZh: ["茶"], pos: "名詞", exampleJp: "お茶を飲みませんか。", exampleKana: "おちゃをのみませんか。", exampleZh: "不如一齊飲杯茶？" },
+      { id: "v35", category: "飲食與生活", kanji: "ご飯", kana: "ごはん", romaji: "gohan", meaning: "飯、餐點", altZh: ["飯", "白飯", "餐點"], pos: "名詞", exampleJp: "朝ご飯を食べました。", exampleKana: "あさごはんをたべました。", exampleZh: "食咗早餐。" },
+      { id: "v36", category: "飲食與生活", kanji: "本", kana: "ほん", romaji: "hon", meaning: "書", altZh: ["書", "書本"], pos: "名詞", exampleJp: "図書館で本を借ります。", exampleKana: "としょかんでほんをかります。", exampleZh: "喺圖書館借書。" },
+      { id: "v37", category: "飲食與生活", kanji: "お金", kana: "おかね", romaji: "okane", meaning: "錢", altZh: ["錢", "金錢"], pos: "名詞", exampleJp: "お金が足りません。", exampleKana: "おかねがたりません。", exampleZh: "唔夠錢。" },
+      { id: "v38", category: "飲食與生活", kanji: "電話", kana: "でんわ", romaji: "denwa", meaning: "電話", altZh: ["電話"], pos: "名詞", exampleJp: "後で電話をかけます。", exampleKana: "あとででんわをかけます。", exampleZh: "一陣打電話俾你。" },
+      { id: "v39", category: "飲食與生活", kanji: "天気", kana: "てんき", romaji: "tenki", meaning: "天氣", altZh: ["天氣"], pos: "名詞", exampleJp: "明日の天気は晴れです。", exampleKana: "あしたのてんきははれです。", exampleZh: "聽日天氣係晴天。" },
+
+      { id: "v40", category: "核心動詞", kanji: "食べる", kana: "たべる", romaji: "taberu", meaning: "食、吃", altZh: ["食", "吃"], pos: "る動詞", exampleJp: "毎日パンを食べます。", exampleKana: "まいにちパンをたべます。", exampleZh: "每日都食麵包。" },
+      { id: "v41", category: "核心動詞", kanji: "飲む", kana: "のむ", romaji: "nomu", meaning: "飲、喝", altZh: ["飲", "喝"], pos: "う動詞", exampleJp: "コーヒーを飲みます。", exampleKana: "コーヒーをのみます。", exampleZh: "飲咖啡。" },
+      { id: "v42", category: "核心動詞", kanji: "行く", kana: "いく", romaji: "iku", meaning: "去", altZh: ["去"], pos: "う動詞", exampleJp: "スーパーへ行きます。", exampleKana: "スーパーへいきます。", exampleZh: "去超級市場。" },
+      { id: "v43", category: "核心動詞", kanji: "来る", kana: "くる", romaji: "kuru", meaning: "嚟、來", altZh: ["嚟", "來"], pos: "不規則動詞", exampleJp: "友達が遊びに来ます。", exampleKana: "ともだちがあそびにきます。", exampleZh: "朋友嚟玩。" },
+      { id: "v44", category: "核心動詞", kanji: "帰る", kana: "かえる", romaji: "kaeru", meaning: "返去、回家", altZh: ["返去", "回家", "返屋企"], pos: "う動詞", exampleJp: "もうすぐ国へ帰ります。", exampleKana: "もうすぐくにへかえります。", exampleZh: "好快返鄉下／回國。" },
+      { id: "v45", category: "核心動詞", kanji: "見る", kana: "みる", romaji: "miru", meaning: "睇、看", altZh: ["睇", "看"], pos: "る動詞", exampleJp: "写真をみんなで見ます。", exampleKana: "しゃしんをみんなでみます。", exampleZh: "大家一齊睇相。" },
+      { id: "v46", category: "核心動詞", kanji: "聞く", kana: "きく", romaji: "kiku", meaning: "聽、問", altZh: ["聽", "問"], pos: "う動詞", exampleJp: "よく音楽を聞きます。", exampleKana: "よくおんがくをききます。", exampleZh: "成日聽音樂。" },
+      { id: "v47", category: "核心動詞", kanji: "読む", kana: "よむ", romaji: "yomu", meaning: "讀、閱讀", altZh: ["讀", "閱讀", "睇書"], pos: "う動詞", exampleJp: "毎朝新聞を読みます。", exampleKana: "まいあさしんぶんをよみます。", exampleZh: "每日朝早睇報紙。" },
+      { id: "v48", category: "核心動詞", kanji: "書く", kana: "かく", romaji: "kaku", meaning: "寫", altZh: ["寫"], pos: "う動詞", exampleJp: "ここに名前を書いてください。", exampleKana: "ここになまえをかいてください。", exampleZh: "請喺呢度寫低個名。" },
+      { id: "v49", category: "核心動詞", kanji: "話す", kana: "はなす", romaji: "hanasu", meaning: "講、說話", altZh: ["講", "說話", "講嘢"], pos: "う動詞", exampleJp: "ゆっくり話してください。", exampleKana: "ゆっくりはなしてください。", exampleZh: "請講慢啲。" },
+      { id: "v50", category: "核心動詞", kanji: "買う", kana: "かう", romaji: "kau", meaning: "買", altZh: ["買"], pos: "う動詞", exampleJp: "新しいかばんを買いました。", exampleKana: "あたらしいかばんをかいました。", exampleZh: "買咗個新袋。" },
+      { id: "v51", category: "核心動詞", kanji: "勉強する", kana: "べんきょうする", romaji: "benkyou suru", meaning: "溫習、學習", altZh: ["學習", "溫習", "讀書"], pos: "する動詞", exampleJp: "日本語を勉強しています。", exampleKana: "にほんごをべんきょうしています。", exampleZh: "而家學緊日文。" },
+      { id: "v52", category: "核心動詞", kanji: "起きる", kana: "おきる", romaji: "okiru", meaning: "起身、起床", altZh: ["起身", "起床"], pos: "る動詞", exampleJp: "今朝は六時に起きました。", exampleKana: "けさはろくじにおきました。", exampleZh: "今朝六點起身。" },
+      { id: "v53", category: "核心動詞", kanji: "寝る", kana: "ねる", romaji: "neru", meaning: "瞓覺、睡覺", altZh: ["瞓覺", "睡覺"], pos: "る動詞", exampleJp: "十一時に寝ます。", exampleKana: "じゅういちじにねます。", exampleZh: "十一點瞓覺。" },
+      { id: "v54", category: "核心動詞", kanji: "分かる", kana: "わかる", romaji: "wakaru", meaning: "明白、懂", altZh: ["明白", "懂", "識"], pos: "う動詞", exampleJp: "日本語が少し分かります。", exampleKana: "にほんごがすこしわかります。", exampleZh: "識少少日文。" },
+
+      { id: "v55", category: "常用形容詞", kanji: "大きい", kana: "おおきい", romaji: "ookii", meaning: "大", altZh: ["大"], pos: "い形容詞", exampleJp: "大きい犬がいます。", exampleKana: "おおきいいぬがいます。", exampleZh: "有一隻大狗。" },
+      { id: "v56", category: "常用形容詞", kanji: "小さい", kana: "ちいさい", romaji: "chiisai", meaning: "細、小", altZh: ["細", "小"], pos: "い形容詞", exampleJp: "小さいかばんが欲しいです。", exampleKana: "ちいさいかばんがほしいです。", exampleZh: "想要個細袋。" },
+      { id: "v57", category: "常用形容詞", kanji: "新しい", kana: "あたらしい", romaji: "atarashii", meaning: "新", altZh: ["新", "新的"], pos: "い形容詞", exampleJp: "新しい靴を買いました。", exampleKana: "あたらしいくつをかいました。", exampleZh: "買咗對新鞋。" },
+      { id: "v58", category: "常用形容詞", kanji: "古い", kana: "ふるい", romaji: "furui", meaning: "舊、古老", altZh: ["舊", "古老"], pos: "い形容詞", exampleJp: "これは古いお寺です。", exampleKana: "これはふるいおてらです。", exampleZh: "呢間係古老寺廟。" },
+      { id: "v59", category: "常用形容詞", kanji: "高い", kana: "たかい", romaji: "takai", meaning: "貴、高", altZh: ["貴", "高"], pos: "い形容詞", exampleJp: "この時計はとても高いです。", exampleKana: "このとけいはとてもたかいです。", exampleZh: "呢隻錶好貴。" },
+      { id: "v60", category: "常用形容詞", kanji: "安い", kana: "やすい", romaji: "yasui", meaning: "平、便宜", altZh: ["平", "便宜"], pos: "い形容詞", exampleJp: "この店は安くておいしいです。", exampleKana: "このみせはやすくておいしいです。", exampleZh: "呢間舖頭又平又好食。" },
+      { id: "v61", category: "常用形容詞", kanji: "おいしい", kana: "おいしい", romaji: "oishii", meaning: "好食、美味", altZh: ["好食", "美味", "好吃"], pos: "い形容詞", exampleJp: "このラーメンはおいしいです。", exampleKana: "このラーメンはおいしいです。", exampleZh: "呢碗拉麵好好食。" },
+      { id: "v62", category: "常用形容詞", kanji: "楽しい", kana: "たのしい", romaji: "tanoshii", meaning: "開心、有趣", altZh: ["開心", "有趣", "愉快"], pos: "い形容詞", exampleJp: "旅行はとても楽しかったです。", exampleKana: "りょこうはとてもたのしかったです。", exampleZh: "旅行好開心。" },
+      { id: "v63", category: "常用形容詞", kanji: "難しい", kana: "むずかしい", romaji: "muzukashii", meaning: "難、困難", altZh: ["難", "困難"], pos: "い形容詞", exampleJp: "漢字は少し難しいです。", exampleKana: "かんじはすこしむずかしいです。", exampleZh: "漢字有少少難。" },
+      { id: "v64", category: "常用形容詞", kanji: "きれい", kana: "きれい", romaji: "kirei", meaning: "靚、乾淨", altZh: ["靚", "美麗", "乾淨", "漂亮"], pos: "な形容詞", exampleJp: "部屋がとてもきれいです。", exampleKana: "へやがとてもきれいです。", exampleZh: "間房好乾淨。" },
+      { id: "v65", category: "常用形容詞", kanji: "静か", kana: "しずか", romaji: "shizuka", meaning: "安靜", altZh: ["安靜", "靜"], pos: "な形容詞", exampleJp: "ここは静かな町です。", exampleKana: "ここはしずかなまちです。", exampleZh: "呢度係一個安靜嘅小鎮。" },
+      { id: "v66", category: "常用形容詞", kanji: "元気", kana: "げんき", romaji: "genki", meaning: "精神、健康", altZh: ["精神", "健康", "有活力"], pos: "な形容詞", exampleJp: "お元気ですか。", exampleKana: "おげんきですか。", exampleZh: "你好嗎？" },
+      { id: "v67", category: "常用形容詞", kanji: "好き", kana: "すき", romaji: "suki", meaning: "鍾意、喜歡", altZh: ["鍾意", "喜歡"], pos: "な形容詞", exampleJp: "私は音楽が好きです。", exampleKana: "わたしはおんがくがすきです。", exampleZh: "我鍾意音樂。" },
+      { id: "v68", category: "常用形容詞", kanji: "上手", kana: "じょうず", romaji: "jouzu", meaning: "叻、擅長", altZh: ["叻", "擅長", "拿手"], pos: "な形容詞", exampleJp: "日本語が上手ですね。", exampleKana: "にほんごがじょうずですね。", exampleZh: "你日文講得好叻喎。" }
+    ];
+
+    const DEFAULT_GRAMMAR = [
+      { id: "g01", pattern: "〜は 〜です", title: "名詞肯定句（A 是 B）", structure: "[名詞 A] は [名詞 B] です。", meaning: "A 是 B（最基本判斷句；助詞「は」讀作 wa）。", notes: "禮貌體結尾用「です」；否定用「じゃありません／ではありません」。", examples: [{ jp: "私は学生です。", kana: "わたしはがくせいです。", zh: "我係學生。" }, { jp: "これは私の本です。", kana: "これはわたしのほんです。", zh: "呢本係我嘅書。" }], fillQuiz: { prompt: "私（　　）学生です。", zh: "我係學生。", options: ["は", "を", "に", "で"], answer: "は", explain: "提示主題「我」用助詞「は」(wa)。" }, scramble: { zh: "呢本係我嘅書。", tokens: ["これは", "私の", "本", "です。"] } },
+      { id: "g02", pattern: "〜の〜", title: "名詞連接（……的……）", structure: "[名詞 1] の [名詞 2]", meaning: "表示所屬、性質或修飾關係。", notes: "相當於廣東話嘅「嘅」、書面語嘅「的」。", examples: [{ jp: "日本語の先生です。", kana: "にほんごのせんせいです。", zh: "係日文老師。" }, { jp: "これは友達のかばんです。", kana: "これはともだちのかばんです。", zh: "呢個係朋友嘅袋。" }], fillQuiz: { prompt: "田中さんは日本語（　　）先生です。", zh: "田中先生係日文老師。", options: ["の", "を", "へ", "が"], answer: "の", explain: "名詞修飾名詞（「日文的老師」）用助詞「の」。" }, scramble: { zh: "呢個係朋友嘅袋。", tokens: ["これは", "友達の", "かばん", "です。"] } },
+      { id: "g03", pattern: "〜を 〜ます", title: "動作對象（受詞標記）", structure: "[名詞] を [他動詞ます形]", meaning: "標示動作直接作用嘅對象（食飯、飲茶、睇書）。", notes: "助詞「を」讀作 o（同 お 同音），只用作助詞。", examples: [{ jp: "毎日パンを食べます。", kana: "まいにちパンをたべます。", zh: "每日都食麵包。" }, { jp: "図書館で本を読みます。", kana: "としょかんでほんをよみます。", zh: "喺圖書館睇書。" }], fillQuiz: { prompt: "毎朝お茶（　　）飲みます。", zh: "每日朝早飲茶。", options: ["を", "に", "へ", "で"], answer: "を", explain: "「飲む」嘅動作對象（飲茶）用助詞「を」。" }, scramble: { zh: "每日都食麵包。", tokens: ["毎日", "パンを", "食べます。"] } },
+      { id: "g04", pattern: "〜へ／に 行きます", title: "移動方向與目的地", structure: "[地點] へ（或 に）行きます／来ます／帰ります", meaning: "去／嚟／返去某個地點。", notes: "助詞「へ」讀作 e，強調方向；「に」強調到達點，N5 兩者多數可互換。", examples: [{ jp: "明日、学校へ行きます。", kana: "あした、がっこうへいきます。", zh: "聽日去學校。" }, { jp: "六時に家へ帰ります。", kana: "ろくじにいえへかえります。", zh: "六點返屋企。" }], fillQuiz: { prompt: "明日、東京（　　）行きます。", zh: "聽日去東京。", options: ["へ", "を", "が", "の"], answer: "へ", explain: "表示移動去某個方向／目的地用「へ」(e) 或「に」。" }, scramble: { zh: "六點返屋企。", tokens: ["六時に", "家へ", "帰ります。"] } },
+      { id: "g05", pattern: "〜で（工具／地點）", title: "交通工具或動作發生地點", structure: "[工具／地點] で [動詞]", meaning: "表示「搭……／用……」或「喺某個地點做某個動作」。", notes: "留意區分：靜態存在（あります／います）用「に」，動態動作發生用「で」。", examples: [{ jp: "電車で会社へ行きます。", kana: "でんしゃでかいしゃへいきます。", zh: "搭電車返公司。" }, { jp: "家で日本語を勉強します。", kana: "いえでにほんごをべんきょうします。", zh: "喺屋企學日文。" }], fillQuiz: { prompt: "電車（　　）学校へ行きます。", zh: "搭電車返學校。", options: ["で", "を", "が", "の"], answer: "で", explain: "表示交通工具或手段用助詞「で」。" }, scramble: { zh: "搭電車返公司。", tokens: ["電車で", "会社へ", "行きます。"] } },
+      { id: "g06", pattern: "〜に あります／います", title: "存在句（無生命 vs 有生命）", structure: "[地點] に [事物／人] が あります／います。", meaning: "某個地方有某樣嘢（あります）或者有人・動物（います）。", notes: "物品・建築・植物用「あります」；人・動物用「います」。", examples: [{ jp: "机の上に本があります。", kana: "つくえのうえにほんがあります。", zh: "張枱上面有書。" }, { jp: "公園に子供がいます。", kana: "こうえんにこどもがいます。", zh: "公園入面有小朋友。" }], fillQuiz: { prompt: "公園に犬が（　　）。", zh: "公園有一隻狗。", options: ["います", "あります", "です", "します"], answer: "います", explain: "狗係有生命動物，存在句必須用「います」。" }, scramble: { zh: "公園有小朋友。", tokens: ["公園に", "子供が", "います。"] } },
+      { id: "g07", pattern: "い形容詞 否定（〜くないです）", title: "い形容詞嘅現在否定", structure: "[い形容詞去 い] + くないです", meaning: "表示「唔……」。例外：いい → よくないです。", notes: "例如：高い → 高くないです（唔貴）；おいしい → おいしくないです。", examples: [{ jp: "この時計は高くないです。", kana: "このとけいはたかくないです。", zh: "呢隻錶唔貴。" }, { jp: "今日はあまり寒くないです。", kana: "きょうはあまりさむくないです。", zh: "今日唔係好凍。" }], fillQuiz: { prompt: "この店は（　　）です。（不貴）", zh: "呢間舖頭唔貴。", options: ["高くない", "高いじゃない", "高くなかった", "高ない"], answer: "高くない", explain: "い形容詞否定係去尾字「い」加「くない」。" }, scramble: { zh: "呢隻錶唔貴。", tokens: ["この", "時計は", "高くない", "です。"] } },
+      { id: "g08", pattern: "な形容詞 ＋ な ＋ 名詞", title: "な形容詞修飾名詞", structure: "[な形容詞] + な + [名詞]", meaning: "な形容詞後面直接跟名詞時，中間一定要加「な」。", notes: "特別留意「きれい」「ゆうめい」雖然以「い」結尾，但屬於 な形容詞！", examples: [{ jp: "ここは静かな町です。", kana: "ここはしずかなまちです。", zh: "呢度係安靜嘅小鎮。" }, { jp: "きれいな花を買いました。", kana: "きれいなはなをかいました。", zh: "買咗靚花。" }], fillQuiz: { prompt: "ここは静か（　　）町です。", zh: "呢度係安靜嘅小鎮。", options: ["な", "の", "い", "に"], answer: "な", explain: "「静か」係 な形容詞，修飾名詞「町」要加「な」。" }, scramble: { zh: "呢度係安靜嘅小鎮。", tokens: ["ここは", "静かな", "町", "です。"] } },
+      { id: "g09", pattern: "〜ませんか", title: "禮貌邀請對方", structure: "[動詞ます形去 ます] + ませんか。", meaning: "「不如一齊……好嗎？」尊重對方意願嘅邀請。", notes: "回應答應時常用「ええ、いいですね。行きましょう。」", examples: [{ jp: "一緒にお茶を飲みませんか。", kana: "いっしょにおちゃをのみませんか。", zh: "不如一齊飲杯茶？" }, { jp: "明日映画を見ませんか。", kana: "あしたえいがをみませんか。", zh: "聽日一齊睇戲好嗎？" }], fillQuiz: { prompt: "一緒にご飯を食べ（　　）。", zh: "不如一齊食飯好嗎？", options: ["ませんか", "ました", "ています", "ないで"], answer: "ませんか", explain: "禮貌邀請對方一齊做某事用「〜ませんか」。" }, scramble: { zh: "不如一齊飲杯茶？", tokens: ["一緒に", "お茶を", "飲みませんか。"] } },
+      { id: "g10", pattern: "〜てください", title: "禮貌請求", structure: "[動詞て形] + ください。", meaning: "「請……」（請求、指示或好意勸告）。", notes: "要先掌握動詞て形變化（例：書く→書いて、話す→話して、見る→見て）。", examples: [{ jp: "ゆっくり話してください。", kana: "ゆっくりはなしてください。", zh: "請講慢啲。" }, { jp: "ここに名前を書いてください。", kana: "ここになまえをかいてください。", zh: "請喺呢度寫名。" }], fillQuiz: { prompt: "ゆっくり（　　）ください。", zh: "請講慢啲。", options: ["話して", "話すて", "話って", "話んで"], answer: "話して", explain: "以「す」結尾嘅動詞（話す），て形係「して」→「話して」。" }, scramble: { zh: "請喺呢度寫名。", tokens: ["ここに", "名前を", "書いて", "ください。"] } },
+      { id: "g11", pattern: "〜ています", title: "正在進行／持續狀態", structure: "[動詞て形] + います。", meaning: "表示「正在做緊某件事」或「持續狀態（例如住喺、結婚咗）」。", notes: "例如：今、日本語を勉強しています（而家學緊日文）。", examples: [{ jp: "今、日本語を勉強しています。", kana: "いま、にほんごをべんきょうしています。", zh: "而家學緊日文。" }, { jp: "雨が降っています。", kana: "あめがふっています。", zh: "而家落緊雨。" }], fillQuiz: { prompt: "今、日本語を勉強（　　）。", zh: "而家學緊日文。", options: ["しています", "します", "しました", "しません"], answer: "しています", explain: "表達「正在進行」用「動詞て形＋います」。" }, scramble: { zh: "而家學緊日文。", tokens: ["今、", "日本語を", "勉強して", "います。"] } },
+      { id: "g12", pattern: "〜てもいいですか", title: "詢問許可", structure: "[動詞て形] + もいいですか。", meaning: "「可唔可以……？」向對方徵求同意。", notes: "否定拒絕會用「すみません、ちょっと……」或「〜てはいけません」。", examples: [{ jp: "ここで写真を撮ってもいいですか。", kana: "ここでしゃしんをとってもいいですか。", zh: "可唔可以喺呢度影相？" }, { jp: "窓を開けてもいいですか。", kana: "まどをあけてもいいですか。", zh: "可唔可以開窗？" }], fillQuiz: { prompt: "ここに座って（　　）いいですか。", zh: "可唔可以坐喺呢度？", options: ["も", "は", "が", "を"], answer: "も", explain: "詢問許可固定句型為「〜てもいいですか」。" }, scramble: { zh: "可唔可以喺呢度影相？", tokens: ["ここで", "写真を", "撮っても", "いいですか。"] } },
+      { id: "g13", pattern: "〜たいです", title: "表達想做某事", structure: "[動詞ます形去 ます] + たいです。", meaning: "表達說話者自己「想做……」（第一人稱意願）。", notes: "「〜たい」變化方式同 い形容詞 一樣（否定：〜たくないです）。", examples: [{ jp: "日本へ行きたいです。", kana: "にほんへいきたいです。", zh: "我想去日本。" }, { jp: "おいしい寿司を食べたいです。", kana: "おいしいすしをたべたいです。", zh: "想食好食嘅壽司。" }], fillQuiz: { prompt: "私は日本へ行き（　　）。", zh: "我想去日本。", options: ["たいです", "ますです", "ています", "ください"], answer: "たいです", explain: "動詞ます形詞幹「行き」＋「たいです」表示想去做。" }, scramble: { zh: "我想去日本。", tokens: ["私は", "日本へ", "行きたい", "です。"] } },
+      { id: "g14", pattern: "〜から（原因・理由）", title: "因為……所以……", structure: "[原因句] から、[結果句]。", meaning: "「から」接喺原因後面，說明理由。", notes: "中文講「因為 A 所以 B」，日文係「A から、B」。", examples: [{ jp: "時間がありませんから、タクシーで行きます。", kana: "じかんがありませんから、タクシーでいきます。", zh: "因為無時間，所以搭的士去。" }, { jp: "安いですから、買いました。", kana: "やすいですから、かいました。", zh: "因為平，所以買咗。" }], fillQuiz: { prompt: "おいしいです（　　）、毎日食べます。", zh: "因為好食，所以每日都食。", options: ["から", "まで", "より", "でも"], answer: "から", explain: "連接原因與結果用接續助詞「から」。" }, scramble: { zh: "因為平，所以買咗。", tokens: ["安いです", "から、", "買いました。"] } },
+      { id: "g15", pattern: "〜が 好きです／上手です", title: "喜好與能力對象用「が」", structure: "[對象] が 好きです／嫌いです／上手です／分かります。", meaning: "表達鍾意、擅長、明白某樣嘢時，對象後面用助詞「が」（唔係 を）。", notes: "呢個係 N5 最常考助詞陷阱之一！記住：好き／上手／分かる 配「が」。", examples: [{ jp: "私は日本の食べ物が好きです。", kana: "わたしはにほんのたべものがすきです。", zh: "我鍾意日本食物。" }, { jp: "日本語が少し分かります。", kana: "にほんごがすこしわかります。", zh: "我識少少日文。" }], fillQuiz: { prompt: "私は音楽（　　）好きです。", zh: "我鍾意音樂。", options: ["が", "を", "に", "で"], answer: "が", explain: "「好きです」表達喜好，對象助詞要用「が」。" }, scramble: { zh: "我鍾意音樂。", tokens: ["私は", "音楽が", "好き", "です。"] } }
+    ];
+
+    // =========================================================================
+    // 2. ROMAJI -> HIRAGANA & TEXT MATCHING
+    // =========================================================================
+    const ROMAJI_TABLE = [
+      ["kya","きゃ"],["kyu","きゅ"],["kyo","きょ"],["sha","しゃ"],["shu","しゅ"],["sho","しょ"],
+      ["sya","しゃ"],["syu","しゅ"],["syo","しょ"],["cha","ちゃ"],["chu","ちゅ"],["cho","ちょ"],
+      ["tya","ちゃ"],["tyu","ちゅ"],["tyo","ちょ"],["nya","にゃ"],["nyu","にゅ"],["nyo","にょ"],
+      ["hya","ひゃ"],["hyu","ひゅ"],["hyo","ひょ"],["mya","みゃ"],["myu","みゅ"],["myo","みょ"],
+      ["rya","りゃ"],["ryu","りゅ"],["ryo","りょ"],["gya","ぎゃ"],["gyu","ぎゅ"],["gyo","ぎょ"],
+      ["ja","じゃ"],["ju","じゅ"],["jo","じょ"],["jya","じゃ"],["jyu","じゅ"],["jyo","じょ"],
+      ["bya","びゃ"],["byu","びゅ"],["byo","びょ"],["pya","ぴゃ"],["pyu","ぴゅ"],["pyo","ぴょ"],
+      ["shi","し"],["chi","ち"],["tsu","つ"],["fu","ふ"],["ji","じ"],
+      ["ka","か"],["ki","き"],["ku","く"],["ke","け"],["ko","こ"],
+      ["sa","さ"],["si","し"],["su","す"],["se","せ"],["so","そ"],
+      ["ta","た"],["ti","ち"],["tu","つ"],["te","て"],["to","と"],
+      ["na","な"],["ni","に"],["nu","ぬ"],["ne","ね"],["no","の"],
+      ["ha","は"],["hi","ひ"],["hu","ふ"],["he","へ"],["ho","ほ"],
+      ["ma","ま"],["mi","み"],["mu","む"],["me","め"],["mo","も"],
+      ["ya","や"],["yu","ゆ"],["yo","よ"],
+      ["ra","ら"],["ri","り"],["ru","る"],["re","れ"],["ro","ろ"],
+      ["wa","わ"],["wo","を"],["nn","ん"],
+      ["ga","が"],["gi","ぎ"],["gu","ぐ"],["ge","げ"],["go","ご"],
+      ["za","ざ"],["zi","じ"],["zu","ず"],["ze","ぜ"],["zo","ぞ"],
+      ["da","だ"],["di","ぢ"],["du","づ"],["de","で"],["do","ど"],
+      ["ba","ば"],["bi","び"],["bu","ぶ"],["be","べ"],["bo","ぼ"],
+      ["pa","ぱ"],["pi","ぴ"],["pu","ぷ"],["pe","ぺ"],["po","ぽ"],
+      ["a","あ"],["i","い"],["u","う"],["e","え"],["o","お"]
+    ];
+
+    function romajiToHiragana(input) {
+      let s = (input || "").toLowerCase();
+      let out = "";
+      let i = 0;
+      while (i < s.length) {
+        if (i + 1 < s.length && s[i] === s[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(s[i])) {
+          out += "っ"; i += 1; continue;
+        }
+        if (s[i] === "n") {
+          const next = s[i + 1];
+          const next2 = s[i + 2];
+          if (next === "'") { out += "ん"; i += 2; continue; }
+          if (next === "n") { out += "ん"; i += (next2 && /[aiueoy]/.test(next2)) ? 1 : 2; continue; }
+          if (!next || !/[aiueoy]/.test(next)) { out += "ん"; i += 1; continue; }
+        }
+        let matched = false;
+        for (const [rom, kana] of ROMAJI_TABLE) {
+          if (s.startsWith(rom, i)) { out += kana; i += rom.length; matched = true; break; }
+        }
+        if (!matched) { out += s[i]; i += 1; }
+      }
+      return out;
+    }
+
+    function normalizeJapanese(str) {
+      return (str || "").trim()
+        .replace(/[\s　。、！？.,!?・「」]/g, "")
+        .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function similarityScore(a, b) {
+      const na = normalizeJapanese(a);
+      const nb = normalizeJapanese(b);
+      if (!na && !nb) return 100;
+      if (!na || !nb) return 0;
+      const dist = levenshtein(na, nb);
+      return Math.max(0, Math.round((1 - dist / Math.max(na.length, nb.length)) * 100));
+    }
+
+    // =========================================================================
+    // 3. SPEECH BRIDGE (Web Speech API now, Desktop SAPI / Whisper later)
+    // =========================================================================
+    const SpeechBridge = {
+      isRecording: false,
+      recognition: null,
+      voices: [],
+      getAdapterName() { return window.DESKTOP_SPEECH_API ? "desktop-native" : "web-speech"; },
+      hasTTS() { return Boolean(window.DESKTOP_SPEECH_API?.speak || ("speechSynthesis" in window)); },
+      hasASR() { return Boolean(window.DESKTOP_SPEECH_API?.recognize || window.SpeechRecognition || window.webkitSpeechRecognition); },
+      loadVoices() {
+        if (!("speechSynthesis" in window)) return [];
+        const all = window.speechSynthesis.getVoices() || [];
+        this.voices = all.filter(v => (v.lang || "").toLowerCase().startsWith("ja"));
+        const sel = document.getElementById("tts-voice-select");
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = `<option value="">系統預設 (ja-JP)</option>`;
+          this.voices.forEach((v, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = `${v.name} (${v.lang})`;
+            sel.appendChild(opt);
+          });
+          if (prev) sel.value = prev;
+        }
+        return this.voices;
+      },
+      async speak(text, rateOverride) {
+        const rateSlider = document.getElementById("tts-rate");
+        const rate = rateOverride || (rateSlider ? Number(rateSlider.value) : 0.9);
+        if (window.DESKTOP_SPEECH_API?.speak) {
+          return window.DESKTOP_SPEECH_API.speak(text, { lang: "ja-JP", rate });
+        }
+        if (!("speechSynthesis" in window)) {
+          alert("目前瀏覽器未支援 Web Speech TTS。升級桌面版後即可直接呼叫 Windows SAPI。");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ja-JP";
+        utter.rate = rate;
+        const sel = document.getElementById("tts-voice-select");
+        if (sel && sel.value !== "" && this.voices[Number(sel.value)]) {
+          utter.voice = this.voices[Number(sel.value)];
+        } else if (this.voices.length > 0) {
+          utter.voice = this.voices[0];
+        }
+        window.speechSynthesis.speak(utter);
+      },
+      startASR({ expected, onResult, onStatus, onError }) {
+        if (window.DESKTOP_SPEECH_API?.recognize) {
+          onStatus("桌面版 ASR 聆聽中...");
+          window.DESKTOP_SPEECH_API.recognize({ lang: "ja-JP", expected })
+            .then(res => onResult(res.transcript || "", res.confidence || 0.9))
+            .catch(err => onError(String(err)));
+          return;
+        }
+        const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Rec) {
+          onError("目前瀏覽器未支援 SpeechRecognition（建議用 Chrome / Edge 或升級桌面版）。你可先用下方模擬框試比對邏輯。");
+          return;
+        }
+        try {
+          const rec = new Rec();
+          rec.lang = "ja-JP";
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+          this.recognition = rec;
+          this.isRecording = true;
+          onStatus("聆聽中，請讀出日文...");
+          rec.onresult = (event) => {
+            const alts = [];
+            for (let i = 0; i < event.results[0].length; i++) alts.push(event.results[0][i].transcript);
+            onResult(alts[0] || "", event.results[0][0].confidence || 0.85, alts);
+          };
+          rec.onerror = (e) => { this.isRecording = false; onError(`語音辨識未能完成（${e.error}）。`); };
+          rec.onend = () => { this.isRecording = false; updateRecordButtonUI(false); };
+          rec.start();
+          updateRecordButtonUI(true);
+        } catch (err) {
+          this.isRecording = false;
+          updateRecordButtonUI(false);
+          onError(String(err));
+        }
+      },
+      stopASR() {
+        if (this.recognition && this.isRecording) this.recognition.stop();
+        this.isRecording = false;
+        updateRecordButtonUI(false);
+      }
+    };
+    window.SpeechBridge = SpeechBridge;
+
+    // =========================================================================
+    // 4. STATE, THEME & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "n5_trainer_state_v1";
+    let state = {
+      vocab: [...DEFAULT_VOCAB],
+      grammar: [...DEFAULT_GRAMMAR],
+      masteredIds: [],
+      wrongIds: [],
+      activeTab: "vocab",
+      vocabViewMode: "card",
+      vocabFrontSide: "jp",
+      vocabIndex: 0,
+      vocabFlipped: false,
+      filteredVocab: [...DEFAULT_VOCAB],
+      selectedGrammarId: DEFAULT_GRAMMAR[0].id,
+      speechSource: "vocab",
+      currentSpeechItem: null,
+      quiz: null
+    };
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      document.getElementById("btn-theme").textContent = dark ? "深色模式" : "淺色模式";
+      try { localStorage.setItem("n5_trainer_theme", dark ? "light" : "dark"); } catch (_) {}
+    }
+
+    function initTheme() {
+      try {
+        const t = localStorage.getItem("n5_trainer_theme");
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.getElementById("btn-theme").textContent = "淺色模式";
+        }
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved.customVocab) && saved.customVocab.length) {
+          const existingIds = new Set(DEFAULT_VOCAB.map(v => v.id));
+          state.vocab = [...DEFAULT_VOCAB, ...saved.customVocab.filter(v => !existingIds.has(v.id))];
+        }
+        if (Array.isArray(saved.masteredIds)) state.masteredIds = saved.masteredIds;
+        if (Array.isArray(saved.wrongIds)) state.wrongIds = saved.wrongIds;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        const defaultIds = new Set(DEFAULT_VOCAB.map(v => v.id));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredIds: state.masteredIds,
+          wrongIds: state.wrongIds,
+          customVocab: state.vocab.filter(v => !defaultIds.has(v.id))
+        }));
+      } catch (_) {}
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("stat-mastered").textContent = `${state.masteredIds.length} / ${state.vocab.length}`;
+      document.getElementById("stat-wrong").textContent = String(state.wrongIds.length);
+      document.getElementById("data-summary-counts").textContent = `${state.vocab.length} 個 N5 核心生字 · ${state.grammar.length} 條核心句式`;
+      renderWrongBankList();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`)?.classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      if (tabName === "speech" && !state.currentSpeechItem) pickRandomSpeechPrompt();
+      if (tabName === "data") updateHeaderStats();
+    }
+
+    function populateCategoryDropdowns() {
+      const cats = [...new Set(state.vocab.map(v => v.category))];
+      const vocabSel = document.getElementById("vocab-category");
+      const quizSel = document.getElementById("quiz-category");
+      const prevV = vocabSel.value;
+      vocabSel.innerHTML = `<option value="all">全部分類 (${state.vocab.length})</option>`;
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `${c} (${state.vocab.filter(v => v.category === c).length})`;
+        vocabSel.appendChild(opt);
+      });
+      if ([...vocabSel.options].some(o => o.value === prevV)) vocabSel.value = prevV;
+
+      quizSel.innerHTML = `
+        <option value="all">全部生字 (${state.vocab.length})</option>
+        <option value="wrong">只考錯題本</option>
+        <option value="unmastered">只考未掌握生字</option>
+      `;
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = `cat:${c}`;
+        opt.textContent = `分類：${c}`;
+        quizSel.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 5. VOCABULARY
+    // =========================================================================
+    function onVocabFilterChange() {
+      const cat = document.getElementById("vocab-category").value;
+      const q = document.getElementById("vocab-search").value.trim().toLowerCase();
+      state.filteredVocab = state.vocab.filter(v => {
+        if (cat !== "all" && v.category !== cat) return false;
+        if (!q) return true;
+        return v.kanji.toLowerCase().includes(q) || v.kana.toLowerCase().includes(q) || v.romaji.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q);
+      });
+      state.vocabIndex = 0;
+      state.vocabFlipped = false;
+      renderVocabView();
+    }
+
+    function setVocabViewMode(mode) {
+      state.vocabViewMode = mode;
+      document.getElementById("vocab-card-view").classList.toggle("hidden", mode !== "card");
+      document.getElementById("vocab-list-view").classList.toggle("hidden", mode !== "list");
+      document.getElementById("view-btn-card").classList.toggle("btn-primary", mode === "card");
+      document.getElementById("view-btn-list").classList.toggle("btn-primary", mode === "list");
+      renderVocabView();
+    }
+
+    function toggleCardFrontSide() {
+      state.vocabFrontSide = state.vocabFrontSide === "jp" ? "zh" : "jp";
+      state.vocabFlipped = false;
+      document.getElementById("btn-front-mode").textContent = state.vocabFrontSide === "jp" ? "正面：日文" : "正面：中文";
+      renderVocabView();
+    }
+
+    function shuffleVocabOrder() {
+      state.filteredVocab = shuffleCopy(state.filteredVocab);
+      state.vocabIndex = 0;
+      state.vocabFlipped = false;
+      renderVocabView();
+    }
+
+    function flipFlashcard() {
+      if (!state.filteredVocab.length) return;
+      state.vocabFlipped = !state.vocabFlipped;
+      renderFlashcard();
+    }
+
+    function stepVocab(delta) {
+      const len = state.filteredVocab.length;
+      if (!len) return;
+      state.vocabIndex = (state.vocabIndex + delta + len) % len;
+      state.vocabFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleMasteredCurrent() {
+      const item = state.filteredVocab[state.vocabIndex];
+      if (!item) return;
+      const idx = state.masteredIds.indexOf(item.id);
+      if (idx >= 0) state.masteredIds.splice(idx, 1);
+      else state.masteredIds.push(item.id);
+      saveState();
+      renderFlashcard();
+    }
+
+    function speakCurrentVocab(rate) {
+      const item = state.filteredVocab[state.vocabIndex];
+      if (item) SpeechBridge.speak(item.kana || item.kanji, rate);
+    }
+
+    function sendCurrentVocabToSpeech() {
+      const item = state.filteredVocab[state.vocabIndex];
+      if (!item) return;
+      state.speechSource = "vocab";
+      state.currentSpeechItem = { jp: item.kanji, kana: item.kana, romaji: item.romaji, zh: item.meaning };
+      switchTab("speech");
+      renderSpeechPrompt();
+    }
+
+    function renderVocabView() {
+      renderFlashcard();
+      renderVocabTable();
+    }
+
+    function renderFlashcard() {
+      const list = state.filteredVocab;
+      const body = document.getElementById("fc-body");
+      if (!list.length) {
+        document.getElementById("vocab-counter").textContent = "找不到符合的生字";
+        body.innerHTML = `<p class="muted">請清除搜尋條件或切換分類。</p>`;
+        return;
+      }
+      const item = list[state.vocabIndex];
+      const showFuri = document.getElementById("toggle-furigana").checked;
+      const showRoma = document.getElementById("toggle-romaji").checked;
+      const mastered = state.masteredIds.includes(item.id);
+
+      document.getElementById("vocab-counter").textContent = `第 ${state.vocabIndex + 1} / ${list.length} 張`;
+      document.getElementById("fc-category").textContent = item.category;
+      document.getElementById("fc-pos").textContent = item.pos;
+      document.getElementById("fc-side-label").textContent = state.vocabFlipped ? "背面・詳解（再按返回）" : "正面・點擊翻面（空白鍵）";
+
+      const mBtn = document.getElementById("btn-mark-mastered");
+      mBtn.textContent = mastered ? "✓ 已掌握" : "標記已掌握";
+      mBtn.className = mastered ? "btn btn-sm btn-success" : "btn btn-sm";
+
+      if (state.vocabFrontSide === "jp" && !state.vocabFlipped) {
+        body.innerHTML = `
+          ${showFuri && item.kanji !== item.kana ? `<div class="kana-sub">${escapeHtml(item.kana)}</div>` : ""}
+          <div class="jp-huge">${escapeHtml(item.kanji)}</div>
+          ${showRoma ? `<div class="romaji-sub">${escapeHtml(item.romaji)}</div>` : ""}
+          <div class="muted" style="font-size:12px; margin-top:12px;">諗下中文意思，然後點擊翻面確認</div>
+        `;
+      } else if (state.vocabFrontSide === "zh" && !state.vocabFlipped) {
+        body.innerHTML = `
+          <div class="jp-huge" style="font-size:clamp(26px,4vw,38px);">${escapeHtml(item.meaning)}</div>
+          <div class="muted" style="font-size:12px; margin-top:12px;">試下諗／講返日文讀音，然後點擊翻面確認</div>
+        `;
+      } else {
+        body.innerHTML = `
+          ${item.kanji !== item.kana ? `<div class="kana-sub">${escapeHtml(item.kana)}</div>` : ""}
+          <div class="jp-huge" style="font-size:clamp(26px,4.5vw,38px);">${escapeHtml(item.kanji)}</div>
+          <div class="romaji-sub">${escapeHtml(item.romaji)}</div>
+          <div class="meaning-lg">${escapeHtml(item.meaning)}</div>
+          <div class="example-box">
+            <div class="row-between" style="font-size:12px; margin-bottom:4px;">
+              <span class="muted">N5 例句</span>
+              <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); SpeechBridge.speak('${escapeJs(item.exampleJp)}')">▶ 朗讀例句</button>
+            </div>
+            <div style="font-weight:600;">${escapeHtml(item.exampleJp)}</div>
+            ${showFuri ? `<div class="muted" style="font-size:12px;">${escapeHtml(item.exampleKana)}</div>` : ""}
+            <div class="muted" style="font-size:12px;">${escapeHtml(item.exampleZh)}</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById("vocab-table-body");
+      if (!state.filteredVocab.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;" class="muted">無符合生字</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.filteredVocab.map((v, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(v.kanji)}</strong> ${state.masteredIds.includes(v.id) ? `<span class="text-ok">✓</span>` : ""}</td>
+          <td><div>${escapeHtml(v.kana)}</div><div class="muted" style="font-size:12px;">${escapeHtml(v.romaji)}</div></td>
+          <td>${escapeHtml(v.meaning)}</td>
+          <td class="muted" style="font-size:12px;">${escapeHtml(v.category)} · ${escapeHtml(v.pos)}</td>
+          <td style="text-align:right; white-space:nowrap;">
+            <button type="button" class="btn btn-sm" onclick="SpeechBridge.speak('${escapeJs(v.kana)}')">▶</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToVocabCard(${idx})">詞卡</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function jumpToVocabCard(idx) {
+      state.vocabIndex = idx;
+      state.vocabFlipped = false;
+      setVocabViewMode("card");
+    }
+
+    // =========================================================================
+    // 6. GRAMMAR
+    // =========================================================================
+    function renderGrammarSection() {
+      document.getElementById("grammar-count").textContent = String(state.grammar.length);
+      document.getElementById("grammar-list").innerHTML = state.grammar.map(g => `
+        <button type="button" class="grammar-item ${g.id === state.selectedGrammarId ? "active" : ""}" onclick="selectGrammar('${g.id}')">
+          <div style="font-weight:700; font-size:14px;">${escapeHtml(g.pattern)}</div>
+          <div class="muted" style="font-size:12px;">${escapeHtml(g.title)}</div>
+        </button>
+      `).join("");
+
+      const cur = state.grammar.find(g => g.id === state.selectedGrammarId) || state.grammar[0];
+      if (!cur) return;
+      document.getElementById("grammar-detail").innerHTML = `
+        <div class="row-between" style="padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div>
+            <span class="tag">N5 核心文法</span>
+            <h2 style="margin:6px 0 2px; font-size:22px;">${escapeHtml(cur.pattern)}</h2>
+            <div class="muted">${escapeHtml(cur.title)}</div>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="practiceGrammarSpeech('${cur.id}')">例句跟讀 →</button>
+        </div>
+        <div class="example-box" style="max-width:none; margin:0;">
+          <div class="muted" style="font-size:12px; margin-bottom:4px;">句型結構</div>
+          <div style="font-family:monospace; font-weight:700; color:var(--primary);">${escapeHtml(cur.structure)}</div>
+        </div>
+        <div>
+          <div class="muted" style="font-size:12px; font-weight:600;">用法說明</div>
+          <p style="margin:4px 0;">${escapeHtml(cur.meaning)}</p>
+          <p class="muted" style="margin:4px 0; font-size:12px;">重點提示：${escapeHtml(cur.notes)}</p>
+        </div>
+        <div class="stack" style="gap:8px;">
+          <div class="muted" style="font-size:12px; font-weight:600;">實用例句</div>
+          ${cur.examples.map(ex => `
+            <div class="example-box row-between" style="max-width:none; margin:0;">
+              <div>
+                <div style="font-weight:600;">${escapeHtml(ex.jp)}</div>
+                <div class="muted" style="font-size:12px;">${escapeHtml(ex.kana)}</div>
+                <div class="muted" style="font-size:12px;">${escapeHtml(ex.zh)}</div>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="SpeechBridge.speak('${escapeJs(ex.jp)}')">▶ 聽</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectGrammar(id) { state.selectedGrammarId = id; renderGrammarSection(); }
+    function practiceGrammarSpeech(id) {
+      const g = state.grammar.find(x => x.id === id);
+      if (!g || !g.examples.length) return;
+      state.speechSource = "sentence";
+      state.currentSpeechItem = { jp: g.examples[0].jp, kana: g.examples[0].kana, romaji: "", zh: g.examples[0].zh };
+      switchTab("speech");
+      renderSpeechPrompt();
+    }
+    function startGrammarQuickQuiz() {
+      switchTab("quiz");
+      document.getElementById("quiz-type").value = "grammar-fill";
+      syncQuizSetupOptions();
+      startQuiz();
+    }
+
+    // =========================================================================
+    // 7. QUIZ ENGINE
+    // =========================================================================
+    function syncQuizSetupOptions() {
+      const t = document.getElementById("quiz-type").value;
+      const isV = t === "vocab" || t === "mixed";
+      ["quiz-dir-wrap", "quiz-input-wrap", "quiz-cat-wrap"].forEach(id => {
+        document.getElementById(id).style.opacity = isV ? "1" : "0.45";
+      });
+    }
+
+    function buildVocabQuestion(item, direction, answerMode) {
+      let dir = direction === "both" ? (Math.random() < 0.5 ? "jp2zh" : "zh2jp") : direction;
+      const distractors = shuffleCopy(state.vocab.filter(v => v.id !== item.id)).slice(0, 3);
+      if (dir === "jp2zh" || dir === "audio2zh") {
+        return {
+          kind: "vocab", dir, answerMode, item,
+          promptLabel: dir === "audio2zh" ? "聽力測驗：聽發音答中文" : "日文 → 中文意思",
+          choices: shuffleCopy([item.meaning, ...distractors.map(d => d.meaning)]),
+          hint: dir === "audio2zh" ? `假名開頭：${item.kana.slice(0, 2)}…` : `詞性：${item.pos}（例句：${item.exampleZh}）`
+        };
+      }
+      const fmt = v => `${v.kanji}${v.kanji !== v.kana ? ` (${v.kana})` : ""}`;
+      return {
+        kind: "vocab", dir: "zh2jp", answerMode, item,
+        promptLabel: "中文意思 → 寫返日文（漢字／假名／羅馬音皆可）",
+        choices: shuffleCopy([fmt(item), ...distractors.map(fmt)]),
+        hint: `開頭假名：${item.kana.slice(0, 1)}…（共 ${item.kana.length} 個假名，詞性：${item.pos}）`
+      };
+    }
+
+    function buildGrammarFillQuestion(g) {
+      return { kind: "grammar-fill", grammar: g, promptLabel: `句式填空 · ${g.pattern}`, options: shuffleCopy(g.fillQuiz.options), hint: `句型公式：${g.structure}` };
+    }
+
+    function buildScrambleQuestion(g) {
+      return {
+        kind: "scramble", grammar: g, promptLabel: `句式重組 · ${g.pattern}`,
+        shuffledTokens: shuffleCopy(g.scramble.tokens.map((t, idx) => ({ id: idx, text: t }))),
+        pickedIds: [],
+        hint: `開頭詞組係「${g.scramble.tokens[0]}」`
+      };
+    }
+
+    function startQuiz() {
+      const qType = document.getElementById("quiz-type").value;
+      const direction = document.getElementById("quiz-direction").value;
+      const answerMode = document.getElementById("quiz-answer-mode").value;
+      const catFilter = document.getElementById("quiz-category").value;
+      const count = Number(document.getElementById("quiz-count").value);
+
+      let vocabPool = [...state.vocab];
+      if (catFilter === "wrong") {
+        vocabPool = state.vocab.filter(v => state.wrongIds.includes(v.id));
+        if (!vocabPool.length) { alert("目前錯題本係空嘅，將改用全部生字出題！"); vocabPool = [...state.vocab]; }
+      } else if (catFilter === "unmastered") {
+        vocabPool = state.vocab.filter(v => !state.masteredIds.includes(v.id));
+        if (!vocabPool.length) vocabPool = [...state.vocab];
+      } else if (catFilter.startsWith("cat:")) {
+        vocabPool = state.vocab.filter(v => v.category === catFilter.slice(4));
+      }
+
+      const questions = [];
+      if (qType === "vocab") {
+        shuffleCopy(vocabPool).slice(0, Math.min(count, vocabPool.length)).forEach(item => questions.push(buildVocabQuestion(item, direction, answerMode)));
+      } else if (qType === "grammar-fill") {
+        shuffleCopy(state.grammar).slice(0, Math.min(count, state.grammar.length)).forEach(g => questions.push(buildGrammarFillQuestion(g)));
+      } else if (qType === "sentence-scramble") {
+        shuffleCopy(state.grammar).slice(0, Math.min(count, state.grammar.length)).forEach(g => questions.push(buildScrambleQuestion(g)));
+      } else {
+        const vCount = Math.ceil(count * 0.6);
+        shuffleCopy(vocabPool).slice(0, Math.min(vCount, vocabPool.length)).forEach(item => questions.push(buildVocabQuestion(item, direction, answerMode)));
+        shuffleCopy(state.grammar).slice(0, Math.min(count - vCount, state.grammar.length)).forEach((g, idx) => questions.push(idx % 2 === 0 ? buildGrammarFillQuestion(g) : buildScrambleQuestion(g)));
+      }
+
+      state.quiz = { questions: shuffleCopy(questions), index: 0, score: 0, answered: false, selectedChoice: null, results: [] };
+      document.getElementById("quiz-setup").classList.add("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-arena").classList.remove("hidden");
+      renderQuizQuestion();
+    }
+
+    function exitQuiz() {
+      state.quiz = null;
+      document.getElementById("quiz-arena").classList.add("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-setup").classList.remove("hidden");
+    }
+
+    function renderQuizQuestion() {
+      const qz = state.quiz;
+      if (!qz) return;
+      const q = qz.questions[qz.index];
+      qz.answered = false;
+      qz.selectedChoice = null;
+
+      document.getElementById("quiz-progress-text").textContent = `第 ${qz.index + 1} / ${qz.questions.length} 題`;
+      document.getElementById("quiz-mode-badge").textContent = q.promptLabel;
+      document.getElementById("quiz-score-live").textContent = String(qz.score);
+      document.getElementById("quiz-progress-bar").style.width = `${Math.round(((qz.index + 1) / qz.questions.length) * 100)}%`;
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      document.getElementById("quiz-submit-btn").classList.remove("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      const box = document.getElementById("quiz-question-box");
+      if (q.kind === "vocab") {
+        let promptHtml = "";
+        if (q.dir === "jp2zh") {
+          promptHtml = `<div style="text-align:center; padding:12px 0;">
+            ${q.item.kanji !== q.item.kana ? `<div class="kana-sub">${escapeHtml(q.item.kana)}</div>` : ""}
+            <div class="jp-huge">${escapeHtml(q.item.kanji)}</div>
+            <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="SpeechBridge.speak('${escapeJs(q.item.kana)}')">▶ 聽發音</button>
+          </div>`;
+        } else if (q.dir === "audio2zh") {
+          promptHtml = `<div style="text-align:center; padding:14px 0;">
+            <div class="muted" style="font-size:12px; margin-bottom:10px;">播放日文發音，聽完答返中文意思</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="SpeechBridge.speak('${escapeJs(q.item.kana)}', 0.95)">▶ 播放發音</button>
+              <button type="button" class="btn" onclick="SpeechBridge.speak('${escapeJs(q.item.kana)}', 0.7)">慢速 0.7x</button>
+            </div>
+          </div>`;
+          setTimeout(() => SpeechBridge.speak(q.item.kana, 0.95), 180);
+        } else {
+          promptHtml = `<div style="text-align:center; padding:12px 0;">
+            <div class="muted" style="font-size:12px;">請寫出或選出對應日文（${escapeHtml(q.item.pos)}）</div>
+            <div class="jp-huge" style="font-size:30px; margin-top:4px;">${escapeHtml(q.item.meaning)}</div>
+          </div>`;
+        }
+
+        let inputHtml = "";
+        if (q.answerMode === "choice") {
+          inputHtml = `<div class="choice-grid">${q.choices.map((ch, idx) => `
+            <button type="button" class="choice-btn" onclick="selectQuizChoice(${idx}, '${escapeJs(ch)}')">${idx + 1}. ${escapeHtml(ch)}</button>
+          `).join("")}</div>`;
+        } else {
+          const isJp = q.dir === "zh2jp";
+          inputHtml = `<div style="max-width:440px; margin:12px auto 0;">
+            <input id="quiz-text-input" type="text" autocomplete="off" style="width:100%; text-align:center; font-size:16px; padding:11px;"
+              oninput="${isJp ? "onQuizJapaneseInput(this)" : ""}"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); state.quiz.answered ? nextQuizQuestion() : submitCurrentAnswer(); }"
+              placeholder="${isJp ? "輸入假名、漢字，或羅馬音（如 taberu）..." : "輸入中文意思..."}" />
+            ${isJp ? `<div class="row-between" style="font-size:12px; margin-top:6px;">
+              <label class="muted" style="cursor:pointer;"><input id="quiz-auto-kana" type="checkbox" checked /> 羅馬音即時轉平假名</label>
+              <span id="quiz-kana-preview" style="font-family:monospace; font-weight:700;"></span>
+            </div>` : ""}
+          </div>`;
+        }
+        box.innerHTML = promptHtml + inputHtml;
+        document.getElementById("quiz-text-input")?.focus();
+      } else if (q.kind === "grammar-fill") {
+        box.innerHTML = `
+          <div style="text-align:center; padding:12px 0;">
+            <div class="muted" style="font-size:12px;">中文意思：${escapeHtml(q.grammar.fillQuiz.zh)}</div>
+            <div style="font-size:22px; font-weight:700; margin-top:6px;">${escapeHtml(q.grammar.fillQuiz.prompt)}</div>
+          </div>
+          <div class="choice-grid" style="max-width:460px; margin:10px auto 0;">
+            ${q.options.map((opt, idx) => `<button type="button" class="choice-btn" style="text-align:center;" onclick="selectQuizChoice(${idx}, '${escapeJs(opt)}')">${escapeHtml(opt)}</button>`).join("")}
+          </div>
+        `;
+      } else if (q.kind === "scramble") {
+        renderScrambleUI(q);
+      }
+    }
+
+    function onQuizJapaneseInput(el) {
+      const auto = document.getElementById("quiz-auto-kana")?.checked;
+      const prev = document.getElementById("quiz-kana-preview");
+      if (prev) prev.textContent = (auto && /^[a-zA-Z\s'-]+$/.test(el.value)) ? `→ ${romajiToHiragana(el.value)}` : "";
+    }
+
+    function selectQuizChoice(idx, val) {
+      if (!state.quiz || state.quiz.answered) return;
+      state.quiz.selectedChoice = val;
+      document.querySelectorAll(".choice-btn").forEach((b, i) => b.classList.toggle("selected", i === idx));
+    }
+
+    function renderScrambleUI(q) {
+      const picked = q.pickedIds.map(id => q.shuffledTokens.find(t => t.id === id)).filter(Boolean);
+      document.getElementById("quiz-question-box").innerHTML = `
+        <div style="text-align:center; padding:8px 0;">
+          <div class="muted" style="font-size:12px;">按順序點擊詞塊組成正確日文句</div>
+          <div style="font-size:20px; font-weight:700; margin-top:4px;">${escapeHtml(q.grammar.scramble.zh)}</div>
+        </div>
+        <div class="scramble-tray">
+          ${picked.length ? picked.map(t => `<button type="button" class="chip picked" onclick="toggleScrambleToken(${t.id})">${escapeHtml(t.text)}</button>`).join("") : `<span class="muted" style="font-size:12px;">點擊下方日文詞塊組句...</span>`}
+        </div>
+        <div class="row" style="justify-content:center; margin-top:12px;">
+          ${q.shuffledTokens.map(t => `<button type="button" class="chip" ${q.pickedIds.includes(t.id) ? "disabled" : ""} onclick="toggleScrambleToken(${t.id})">${escapeHtml(t.text)}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function toggleScrambleToken(tokenId) {
+      if (!state.quiz || state.quiz.answered) return;
+      const q = state.quiz.questions[state.quiz.index];
+      const pos = q.pickedIds.indexOf(tokenId);
+      if (pos >= 0) q.pickedIds.splice(pos, 1);
+      else q.pickedIds.push(tokenId);
+      renderScrambleUI(q);
+    }
+
+    function showQuizHint() {
+      if (!state.quiz) return;
+      const fb = document.getElementById("quiz-feedback");
+      fb.className = "feedback";
+      fb.textContent = `提示：${state.quiz.questions[state.quiz.index].hint}`;
+    }
+
+    function submitCurrentAnswer() {
+      const qz = state.quiz;
+      if (!qz || qz.answered) return;
+      const q = qz.questions[qz.index];
+      let isCorrect = false, userAnswer = "", correctDisplay = "", explain = "";
+
+      if (q.kind === "vocab") {
+        if (q.answerMode === "choice") {
+          if (!qz.selectedChoice) { alert("請先揀一個選項！"); return; }
+          userAnswer = qz.selectedChoice;
+          if (q.dir === "zh2jp") {
+            correctDisplay = `${q.item.kanji}${q.item.kanji !== q.item.kana ? ` (${q.item.kana})` : ""}`;
+            isCorrect = userAnswer === correctDisplay;
+          } else {
+            correctDisplay = q.item.meaning;
+            isCorrect = userAnswer === q.item.meaning;
+          }
+        } else {
+          userAnswer = (document.getElementById("quiz-text-input")?.value || "").trim();
+          if (!userAnswer) { alert("請輸入答案再提交！"); return; }
+          if (q.dir === "zh2jp") {
+            const converted = /^[a-zA-Z\s'-]+$/.test(userAnswer) ? romajiToHiragana(userAnswer) : userAnswer;
+            const normUser = normalizeJapanese(converted);
+            const accepted = [normalizeJapanese(q.item.kanji), normalizeJapanese(q.item.kana), normalizeJapanese(romajiToHiragana(q.item.romaji))];
+            isCorrect = accepted.includes(normUser);
+            correctDisplay = `${q.item.kanji}（${q.item.kana} / ${q.item.romaji}）`;
+          } else {
+            const cleanUser = userAnswer.replace(/\s+/g, "").toLowerCase();
+            const meanings = [...q.item.meaning.split(/[、,，/／]/), ...(q.item.altZh || [])].map(s => s.trim().toLowerCase()).filter(Boolean);
+            isCorrect = meanings.some(m => m === cleanUser || (cleanUser.length >= 1 && m.includes(cleanUser) && cleanUser.length >= Math.min(2, m.length)));
+            correctDisplay = q.item.meaning;
+          }
+        }
+        explain = `例句：${q.item.exampleJp}（${q.item.exampleZh}）`;
+        if (!isCorrect && !state.wrongIds.includes(q.item.id)) { state.wrongIds.push(q.item.id); saveState(); }
+        else if (isCorrect && state.wrongIds.includes(q.item.id)) { state.wrongIds = state.wrongIds.filter(id => id !== q.item.id); saveState(); }
+      } else if (q.kind === "grammar-fill") {
+        if (!qz.selectedChoice) { alert("請先揀一個選項！"); return; }
+        userAnswer = qz.selectedChoice;
+        isCorrect = userAnswer === q.grammar.fillQuiz.answer;
+        correctDisplay = q.grammar.fillQuiz.answer;
+        explain = q.grammar.fillQuiz.explain;
+      } else if (q.kind === "scramble") {
+        if (q.pickedIds.length !== q.shuffledTokens.length) { alert("請揀齊所有詞塊！"); return; }
+        userAnswer = q.pickedIds.map(id => q.shuffledTokens.find(t => t.id === id).text).join("");
+        correctDisplay = q.grammar.scramble.tokens.join("");
+        isCorrect = normalizeJapanese(userAnswer) === normalizeJapanese(correctDisplay);
+        explain = `句型：${q.grammar.pattern}（${q.grammar.title}）`;
+      }
+
+      qz.answered = true;
+      if (isCorrect) qz.score += 1;
+      qz.results.push({ label: q.promptLabel, userAnswer, correctDisplay, isCorrect });
+
+      document.getElementById("quiz-score-live").textContent = String(qz.score);
+      document.getElementById("quiz-submit-btn").classList.add("hidden");
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = qz.index + 1 >= qz.questions.length ? "查看總結 →" : "下一題 →";
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.className = `feedback ${isCorrect ? "ok" : "err"}`;
+      fb.innerHTML = `
+        <div class="${isCorrect ? "text-ok" : "text-err"}" style="font-weight:700;">${isCorrect ? "✓ 答對了！" : "✕ 答錯了，已記錄以供重溫"}</div>
+        <div style="margin-top:4px;">標準答案：<strong>${escapeHtml(correctDisplay)}</strong></div>
+        <div class="muted" style="font-size:12px; margin-top:2px;">${escapeHtml(explain)}</div>
+      `;
+      if (q.kind === "vocab") SpeechBridge.speak(q.item.kana, 0.95);
+      else if (q.kind === "scramble") SpeechBridge.speak(correctDisplay, 0.9);
+    }
+
+    function nextQuizQuestion() {
+      if (!state.quiz) return;
+      if (state.quiz.index + 1 >= state.quiz.questions.length) { renderQuizResult(); return; }
+      state.quiz.index += 1;
+      renderQuizQuestion();
+    }
+
+    function renderQuizResult() {
+      const qz = state.quiz;
+      const pct = Math.round((qz.score / qz.questions.length) * 100);
+      document.getElementById("quiz-arena").classList.add("hidden");
+      const res = document.getElementById("quiz-result");
+      res.classList.remove("hidden");
+      res.innerHTML = `
+        <div class="row-between" style="padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div>
+            <div class="muted" style="font-size:12px;">測驗完成</div>
+            <h2 style="margin:4px 0 0; font-size:22px;">得分：${qz.score} / ${qz.questions.length}（${pct}%）</h2>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">再測一次</button>
+            <button type="button" class="btn" onclick="exitQuiz()">返回設定</button>
+          </div>
+        </div>
+        <div class="stack" style="gap:8px;">
+          ${qz.results.map((r, i) => `
+            <div class="example-box row-between" style="max-width:none; margin:0; font-size:12px;">
+              <div><strong class="${r.isCorrect ? "text-ok" : "text-err"}">${r.isCorrect ? "✓" : "✕"} Q${i + 1}</strong> <span class="muted">${escapeHtml(r.label)}</span></div>
+              <div>作答：<strong>${escapeHtml(r.userAnswer)}</strong>${!r.isCorrect ? ` · 正解：<strong style="color:var(--primary);">${escapeHtml(r.correctDisplay)}</strong>` : ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function startWrongItemsQuiz() {
+      switchTab("quiz");
+      document.getElementById("quiz-type").value = "vocab";
+      document.getElementById("quiz-category").value = "wrong";
+      syncQuizSetupOptions();
+      startQuiz();
+    }
+
+    // =========================================================================
+    // 8. SPEECH LAB
+    // =========================================================================
+    function refreshSpeechCapabilitiesUI() {
+      SpeechBridge.loadVoices();
+      const ttsOk = SpeechBridge.hasTTS();
+      const asrOk = SpeechBridge.hasASR();
+      document.getElementById("speech-adapter-pill").textContent = `adapter: ${SpeechBridge.getAdapterName()}`;
+      const dot = document.getElementById("speech-dot");
+      const badge = document.getElementById("speech-badge-text");
+      dot.className = ttsOk && asrOk ? "dot ok" : ttsOk ? "dot" : "dot err";
+      badge.textContent = ttsOk && asrOk ? "TTS + ASR 就緒" : ttsOk ? "TTS 就緒 · ASR 需 Chrome/桌面版" : "需桌面語音橋接";
+      document.getElementById("speech-capabilities").innerHTML = `
+        <span class="tag ${ttsOk ? "text-ok" : "text-err"}">TTS: ${ttsOk ? "可用" : "不可用"}</span>
+        <span class="tag ${asrOk ? "text-ok" : "text-warn"}">ASR: ${asrOk ? "可用" : "模擬/桌面版"}</span>
+      `;
+    }
+
+    function setSpeechSource(src) { state.speechSource = src; pickRandomSpeechPrompt(); }
+    function pickRandomSpeechPrompt() {
+      if (state.speechSource === "vocab") {
+        const v = state.vocab[Math.floor(Math.random() * state.vocab.length)];
+        state.currentSpeechItem = { jp: v.kanji, kana: v.kana, romaji: v.romaji, zh: v.meaning };
+      } else {
+        const g = state.grammar[Math.floor(Math.random() * state.grammar.length)];
+        state.currentSpeechItem = { jp: g.examples[0].jp, kana: g.examples[0].kana, romaji: "", zh: g.examples[0].zh };
+      }
+      renderSpeechPrompt();
+    }
+
+    function renderSpeechPrompt() {
+      document.getElementById("sp-src-vocab").classList.toggle("btn-primary", state.speechSource === "vocab");
+      document.getElementById("sp-src-sentence").classList.toggle("btn-primary", state.speechSource === "sentence");
+      const cur = state.currentSpeechItem;
+      if (!cur) return;
+      document.getElementById("speech-prompt-card").innerHTML = `
+        ${cur.jp !== cur.kana ? `<div class="kana-sub">${escapeHtml(cur.kana)}</div>` : ""}
+        <div class="jp-huge" style="font-size:clamp(26px,4.5vw,40px);">${escapeHtml(cur.jp)}</div>
+        ${cur.romaji ? `<div class="romaji-sub">${escapeHtml(cur.romaji)}</div>` : ""}
+        <div class="meaning-lg" style="font-size:17px;">${escapeHtml(cur.zh)}</div>
+      `;
+    }
+
+    function playSpeechPrompt(rate) { if (state.currentSpeechItem) SpeechBridge.speak(state.currentSpeechItem.jp, rate); }
+    function updateRecordButtonUI(rec) {
+      const btn = document.getElementById("btn-asr-record");
+      btn.textContent = rec ? "■ 停止錄音" : "● 開始錄音跟讀 (ASR)";
+      btn.style.background = rec ? "var(--error)" : "";
+      btn.style.borderColor = rec ? "var(--error)" : "";
+    }
+
+    function toggleASRRecording() {
+      if (SpeechBridge.isRecording) { SpeechBridge.stopASR(); return; }
+      if (!state.currentSpeechItem) return;
+      SpeechBridge.startASR({
+        expected: state.currentSpeechItem.jp,
+        onStatus: m => { document.getElementById("asr-status-text").textContent = m; },
+        onResult: (tr, conf, alts) => {
+          document.getElementById("asr-status-text").textContent = `完成辨識（信心度 ${Math.round(conf * 100)}%）`;
+          evaluateASRTranscript(tr, alts || [tr]);
+        },
+        onError: m => {
+          document.getElementById("asr-status-text").textContent = "未啟動咪高峰";
+          document.getElementById("asr-transcript-display").innerHTML = `<span class="text-warn">${escapeHtml(m)}</span>`;
+        }
+      });
+    }
+
+    function evaluateSimulatedASR() {
+      const val = document.getElementById("asr-sim-input").value.trim();
+      if (!val) return;
+      const converted = /^[a-zA-Z\s'-]+$/.test(val) ? romajiToHiragana(val) : val;
+      document.getElementById("asr-status-text").textContent = "模擬比對完成";
+      evaluateASRTranscript(converted, [converted]);
+    }
+
+    function evaluateASRTranscript(transcript, alts) {
+      const cur = state.currentSpeechItem;
+      let best = 0, bestText = transcript;
+      for (const cand of alts) {
+        const sc = Math.max(similarityScore(cand, cur.jp), similarityScore(cand, cur.kana));
+        if (sc > best) { best = sc; bestText = cand; }
+      }
+      const cls = best >= 85 ? "text-ok" : best >= 60 ? "text-warn" : "text-err";
+      const msg = best >= 85 ? "發音清晰準確！" : best >= 60 ? "大致聽得出，可以再聽多次示範微調！" : "差距較大，建議用慢速 0.7x 重聽再跟讀。";
+      document.getElementById("asr-transcript-display").innerHTML = `
+        <div class="row-between">
+          <div>系統聽到：<strong style="font-size:16px; color:var(--text);">${escapeHtml(bestText)}</strong></div>
+          <strong class="${cls}">吻合度 ${best}%</strong>
+        </div>
+        <div class="${cls}" style="font-size:12px; margin-top:4px;">${msg}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. DATA IMPORT / EXPORT & UTILS
+    // =========================================================================
+    function renderWrongBankList() {
+      const el = document.getElementById("wrong-bank-list");
+      if (!state.wrongIds.length) { el.textContent = "暫時未有錯題。做雙向測驗答錯嘅生字會自動收集喺呢度。"; return; }
+      const items = state.vocab.filter(v => state.wrongIds.includes(v.id));
+      el.innerHTML = `<div class="row">${items.map(v => `<span class="tag"><strong style="color:var(--text);">${escapeHtml(v.kanji)}</strong> (${escapeHtml(v.kana)}) · ${escapeHtml(v.meaning)}</span>`).join("")}</div>`;
+    }
+
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), level: "JLPT N5", vocab: state.vocab, grammar: state.grammar }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "jlpt_n5_data.json"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importVocabJSON() {
+      const raw = document.getElementById("json-import-area").value.trim();
+      const status = document.getElementById("import-status");
+      if (!raw) { status.textContent = "請先貼上 JSON 陣列"; return; }
+      try {
+        const parsed = JSON.parse(raw);
+        const arr = Array.isArray(parsed) ? parsed : parsed.vocab;
+        if (!Array.isArray(arr) || !arr.length) throw new Error("格式需要為生字陣列");
+        let added = 0;
+        const existingIds = new Set(state.vocab.map(v => v.id));
+        for (const item of arr) {
+          if (!item.kanji || !item.kana || !item.meaning) continue;
+          const id = item.id || `custom_${Date.now()}_${added}`;
+          if (existingIds.has(id)) continue;
+          state.vocab.push({
+            id, category: item.category || "自訂分類", kanji: item.kanji, kana: item.kana,
+            romaji: item.romaji || "", meaning: item.meaning, altZh: item.altZh || [],
+            pos: item.pos || "名詞", exampleJp: item.exampleJp || `${item.kanji}を使います。`,
+            exampleKana: item.exampleKana || item.kana, exampleZh: item.exampleZh || item.meaning
+          });
+          existingIds.add(id);
+          added++;
+        }
+        saveState(); populateCategoryDropdowns(); onVocabFilterChange();
+        status.textContent = `成功追加 ${added} 個生字！`;
+        document.getElementById("json-import-area").value = "";
+      } catch (err) {
+        status.textContent = `匯入失敗：${err.message}`;
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("確定清除已掌握標記同錯題本紀錄？")) return;
+      state.masteredIds = []; state.wrongIds = [];
+      saveState(); renderVocabView();
+    }
+
+    function shuffleCopy(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    function escapeJs(s) { return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, " "); }
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "vocab" || state.vocabViewMode !== "card") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); flipFlashcard(); }
+      else if (e.code === "ArrowRight") stepVocab(1);
+      else if (e.code === "ArrowLeft") stepVocab(-1);
+    });
+
+    initTheme();
+    loadState();
+    populateCategoryDropdowns();
+    setVocabViewMode("card");
+    renderGrammarSection();
+    syncQuizSetupOptions();
+    updateHeaderStats();
+    switchTab("vocab");
+    refreshSpeechCapabilitiesUI();
+    if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = refreshSpeechCapabilitiesUI;
+  </script>
+</body>
+</html>

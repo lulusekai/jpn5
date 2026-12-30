@@ -1,0 +1,53 @@
+# JLPT N5 日文學習與雙向測驗模版
+
+此資料夾集中存放 JLPT N5 單檔離線 HTML 模版與結構化詞庫／文法資料，方便日後擴充完整 N5 字表及升級為桌面版（Windows SAPI / edge-tts / 本地 Whisper ASR）。
+
+## 目錄結構
+
+```text
+jlpt-n5-trainer/
+├── n5_japanese_trainer.html   # 100% 單檔離線 HTML 模版（含 UI、測驗引擎、內建詞庫與語音橋接層）
+├── data/
+│   ├── n5_vocab.json          # N5 生字表（目前 68 個核心字，可擴充至 ~800 字）
+│   └── n5_grammar.json        # N5 核心句式文法（目前 15 條，含填空題與重組題）
+└── README.md                  # 本說明文件
+```
+
+## 使用方式
+
+1. 直接用 Chrome 或 Edge 打開 `n5_japanese_trainer.html` 即可離線使用（無需安裝伺服器）。
+2. 如需擴充字庫，可在「詞庫與桌面版接口」分頁直接貼上符合 `data/n5_vocab.json` 格式的 JSON 陣列追加，或日後整合回單一 HTML。
+
+## 生字 JSON 格式（`data/n5_vocab.json`）
+
+```json
+{
+  "id": "v40",
+  "category": "核心動詞",
+  "kanji": "食べる",
+  "kana": "たべる",
+  "romaji": "taberu",
+  "meaning": "食、吃",
+  "altZh": ["食", "吃"],
+  "pos": "る動詞",
+  "exampleJp": "毎日パンを食べます。",
+  "exampleKana": "まいにちパンをたべます。",
+  "exampleZh": "每日都食麵包。"
+}
+```
+
+## 升級桌面版語音接口（TTS / SAPI / ASR）
+
+`n5_japanese_trainer.html` 已抽離 `window.SpeechBridge` 轉接層。將來以 **Python PyWebView**、**Electron** 或 **C# WebView2** 封裝為桌面程式時，只需於頁面載入前注入 `window.DESKTOP_SPEECH_API`，無需改動前端 UI：
+
+```js
+window.DESKTOP_SPEECH_API = {
+  // 呼叫 Windows SAPI.SpVoice、edge-tts 或本地 TTS
+  speak: async (text, { lang, rate, voice }) => { /* ... */ },
+  // 呼叫本地 Whisper / Vosk / Windows 語音辨識
+  recognize: async ({ lang, expected }) => ({
+    transcript: "たべます",
+    confidence: 0.94
+  })
+};
+```
