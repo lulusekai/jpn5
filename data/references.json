@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ref_01",
+    "name": "annuk123/JLPT_N5",
+    "url": "https://github.com/annuk123/JLPT_N5",
+    "type": "github_repo",
+    "summary": "循序漸進的 JLPT N5 學習路線圖（五十音、數字、核心助詞、動詞ます形及各課練習題）",
+    "highlights": [
+      "course/Les-1 ~ Les-4 分課講義與練習題",
+      "Basics/Japanese_Alphabets 與 Numbers 基礎整理"
+    ]
+  },
+  {
+    "id": "ref_02",
+    "name": "torresslol/jlpt-resources",
+    "url": "https://github.com/torresslol/jlpt-resources",
+    "type": "github_repo",
+    "summary": "JLPT N5–N1 綜合免費學習資源（含高頻單字表 PDF、文法與歷年試題索引）",
+    "highlights": [
+      "pdfs/en/JLPT-N5-High-Frequency-Vocab-145.pdf",
+      "README.zh-Hant.md 繁體中文資源導覽"
+    ]
+  },
+  {
+    "id": "ref_03",
+    "name": "IotchulindraRai/JLPT-N5-practice-",
+    "url": "https://github.com/IotchulindraRai/JLPT-N5-practice-",
+    "type": "github_repo",
+    "summary": "JLPT N5 模擬測驗 Web App（React + TypeScript + Tailwind），具計時考場與題庫資料",
+    "highlights": [
+      "src/data/questions.ts 模擬試題資料",
+      "src/components/TestSection.tsx 與 Timer.tsx 測驗介面參考"
+    ]
+  }
+]

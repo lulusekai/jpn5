@@ -16,7 +16,9 @@ jlpt-n5-trainer/
 │   ├── n5_kana.json           # 五十音表（清音 46・濁音/半濁音 25・拗音 33，共 104 音）
 │   ├── n5_kanji.json          # JLPT N5 基礎漢字（103 字，含筆畫、音讀、訓讀與 N5 常用詞）
 │   ├── n5_vocab.json          # JLPT N5 完整常用生字表（823 字・10 大分類，含假名、羅馬音、例句）
-│   └── n5_grammar.json        # JLPT N5 核心句式文法（75 條・6 大分類，含填空題與重組題）
+│   ├── n5_grammar.json        # JLPT N5 核心句式文法（75 條・6 大分類，含填空題與重組題）
+│   └── references.json        # 結構化 JLPT N5 參考資源清單
+├── REFERENCES.md              # 參考網站與開源學習資源整理
 └── README.md                  # 本說明文件
 ```
 
