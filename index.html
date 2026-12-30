@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="單一 HTML 離線 JLPT N5 日文學習與雙向測驗模版，支援生字詞卡、核心句式文法、雙向默寫、句式重組及 TTS/ASR 桌面版語音接口。" />
   <title>JLPT N5 日文學習與雙向測驗模版（單檔離線版）</title>
   <style>
@@ -41,8 +41,13 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
       background: var(--bg);
       color: var(--text);
       font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", "Hiragino Sans", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
@@ -50,11 +55,16 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    button, input, select, textarea {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
 
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px calc(48px + env(safe-area-inset-bottom));
+      min-width: 0;
     }
 
     header {
@@ -65,10 +75,10 @@
       gap: 12px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .badge-n5 {
       background: var(--primary);
@@ -78,6 +88,7 @@
       padding: 2px 9px;
       border-radius: 6px;
       letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
     h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
     .subtitle { margin: 0; font-size: 12px; color: var(--muted); }
@@ -93,11 +104,12 @@
       border: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
+      white-space: nowrap;
     }
     .pill strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .pill.btn { cursor: pointer; transition: border-color 0.15s ease; }
     .pill.btn:hover { border-color: var(--primary); color: var(--text); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--warning); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--warning); flex-shrink: 0; }
     .dot.ok { background: var(--success); }
     .dot.err { background: var(--error); }
 
@@ -107,10 +119,14 @@
       overflow-x: auto;
       white-space: nowrap;
       padding-bottom: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    nav.tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      padding: 8px 14px;
+      padding: 9px 14px;
+      min-height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -118,6 +134,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
     .nav-tab:hover { border-color: var(--primary); color: var(--text); }
@@ -133,10 +150,11 @@
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
     .hidden { display: none !important; }
 
     select, input[type="text"], textarea {
@@ -144,17 +162,21 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 14px;
       font-family: inherit;
+      max-width: 100%;
     }
     select:focus, input[type="text"]:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
+    .search-input { min-width: 220px; }
+    .sim-input { flex: 1; min-width: 0; }
 
     .btn {
-      padding: 8px 14px;
+      padding: 9px 14px;
+      min-height: 38px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -162,6 +184,10 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       transition: all 0.15s ease;
     }
     .btn:hover { border-color: var(--primary); }
@@ -174,14 +200,14 @@
     .btn-danger { color: var(--error); }
     .btn-danger:hover { border-color: var(--error); }
     .btn-success { border-color: var(--success); color: var(--success); background: var(--bg); }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 6px 11px; min-height: 34px; font-size: 12px; border-radius: 8px; }
 
     /* Flashcard */
     .flashcard {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       min-height: 290px;
       display: flex;
       flex-direction: column;
@@ -193,11 +219,18 @@
     }
     .flashcard:hover { border-color: var(--primary); }
     .flashcard:active { transform: scale(0.995); }
-    .fc-body { text-align: center; padding: 24px 0; }
-    .jp-huge { font-size: clamp(30px, 5vw, 48px); font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
-    .kana-sub { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
-    .romaji-sub { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-top: 4px; }
-    .meaning-lg { font-size: 22px; font-weight: 700; color: var(--primary); margin-top: 10px; }
+    .fc-body { text-align: center; padding: 22px 0; }
+    .jp-huge {
+      font-size: clamp(24px, 6.8vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    .kana-sub { font-size: 15px; color: var(--muted); margin-bottom: 4px; overflow-wrap: anywhere; }
+    .romaji-sub { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+    .meaning-lg { font-size: clamp(18px, 4.5vw, 22px); font-weight: 700; color: var(--primary); margin-top: 10px; }
     .example-box {
       max-width: 560px;
       margin: 16px auto 0;
@@ -206,6 +239,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       text-align: left;
+      overflow-wrap: break-word;
     }
     .fc-footer {
       display: flex;
@@ -216,9 +250,15 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
+    .fc-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
     /* Table */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: var(--surface-alt); color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -232,12 +272,13 @@
     }
     @media (min-width: 760px) {
       .grid-grammar { grid-template-columns: 5fr 7fr; }
+      .mobile-only { display: none !important; }
     }
     .grammar-list { display: flex; flex-direction: column; gap: 6px; max-height: 540px; overflow-y: auto; }
     .grammar-item {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -250,23 +291,24 @@
     /* Quiz Grid */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 14px;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 14px;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .progress-track { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
 
-    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
     .choice-btn {
       text-align: left;
       padding: 13px 14px;
+      min-height: 46px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -274,6 +316,7 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      overflow-wrap: break-word;
     }
     .choice-btn:hover { border-color: var(--primary); }
     .choice-btn.selected { border: 2px solid var(--primary); }
@@ -284,6 +327,7 @@
       border: 1px solid var(--border);
       background: var(--bg);
       font-size: 13px;
+      overflow-wrap: break-word;
     }
     .feedback.ok { border-color: var(--success); }
     .feedback.err { border-color: var(--error); }
@@ -300,7 +344,8 @@
       gap: 8px;
     }
     .chip {
-      padding: 7px 12px;
+      padding: 8px 13px;
+      min-height: 38px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -320,6 +365,7 @@
       border: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
+      max-width: 100%;
       overflow-x: auto;
       line-height: 1.5;
     }
@@ -336,6 +382,136 @@
       border: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
+    }
+
+    /* Mobile Master-Detail for Grammar (< 760px) */
+    @media (max-width: 759px) {
+      .grammar-list { max-height: none; overflow-y: visible; }
+      #tab-grammar.mobile-detail-open #grammar-list-panel { display: none; }
+      #tab-grammar:not(.mobile-detail-open) #grammar-detail { display: none; }
+    }
+
+    /* Mobile Layout Polish (<= 640px) */
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 12px calc(32px + env(safe-area-inset-bottom));
+      }
+      header {
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+      }
+      h1 { font-size: 17px; }
+      .header-stats {
+        width: 100%;
+        gap: 6px;
+      }
+      .pill {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+      nav.tabs {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .nav-tab {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .panel {
+        padding: 14px;
+        border-radius: 12px;
+      }
+      .stack { gap: 12px; }
+
+      /* Prevent iOS Safari zoom on input focus */
+      select, input[type="text"], textarea {
+        font-size: 16px;
+        padding: 10px 12px;
+      }
+
+      /* Vocab filter bar stacks neatly */
+      .vocab-filter-group {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .vocab-filter-group select,
+      .vocab-filter-group .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+      .vocab-toggle-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      /* Flashcard mobile ergonomics */
+      .flashcard {
+        padding: 16px;
+        min-height: 260px;
+        border-radius: 14px;
+      }
+      .fc-body { padding: 16px 0; }
+      .fc-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .fc-footer > .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .fc-footer .btn { width: 100%; min-height: 40px; }
+      .fc-nav {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr;
+        gap: 8px;
+      }
+      .fc-nav .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      /* Compact mobile vocab list (no horizontal scroll needed) */
+      .col-meta { display: none; }
+      th, td { padding: 9px 8px; font-size: 13px; }
+      td .btn-sm { padding: 5px 8px; min-height: 32px; }
+
+      /* Quiz & Speech full-width touch buttons */
+      .quiz-actions {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .quiz-actions .quiz-primary-wrap {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .quiz-actions .quiz-primary-wrap .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+      .speech-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .speech-controls #btn-asr-record {
+        grid-column: 1 / -1;
+        min-height: 46px;
+      }
+      .sim-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sim-row .btn { width: 100%; min-height: 40px; }
     }
   </style>
 </head>
@@ -371,17 +547,19 @@
     <!-- TAB 1: VOCAB -->
     <section id="tab-vocab" class="tab-panel stack">
       <div class="panel row-between">
-        <div class="row">
+        <div class="row vocab-filter-group">
           <select id="vocab-category" onchange="onVocabFilterChange()"></select>
-          <input id="vocab-search" type="text" oninput="onVocabFilterChange()" placeholder="搜尋日文、假名、羅馬音或中文..." style="min-width: 220px;" />
+          <input id="vocab-search" type="text" class="search-input" oninput="onVocabFilterChange()" placeholder="搜尋日文、假名、羅馬音或中文..." />
         </div>
-        <div class="row">
-          <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
-            <input id="toggle-furigana" type="checkbox" checked onchange="renderVocabView()" /> 顯示假名
-          </label>
-          <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
-            <input id="toggle-romaji" type="checkbox" checked onchange="renderVocabView()" /> 羅馬音
-          </label>
+        <div class="row vocab-toggle-group">
+          <div class="row" style="gap:10px;">
+            <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+              <input id="toggle-furigana" type="checkbox" checked onchange="renderVocabView()" /> 顯示假名
+            </label>
+            <label class="row" style="gap:5px; font-size:12px; color:var(--muted); cursor:pointer;">
+              <input id="toggle-romaji" type="checkbox" checked onchange="renderVocabView()" /> 羅馬音
+            </label>
+          </div>
           <div class="row" style="gap:4px;">
             <button id="view-btn-card" type="button" class="btn btn-sm btn-primary" onclick="setVocabViewMode('card')">詞卡</button>
             <button id="view-btn-list" type="button" class="btn btn-sm" onclick="setVocabViewMode('list')">總表</button>
@@ -404,14 +582,14 @@
               <span id="fc-category" class="tag">分類</span>
               <span id="fc-pos" class="tag">詞性</span>
             </div>
-            <span id="fc-side-label" class="muted" style="font-size:12px;">點擊翻面（空白鍵）</span>
+            <span id="fc-side-label" class="muted" style="font-size:12px;">點擊翻面</span>
           </div>
 
           <div id="fc-body" class="fc-body"></div>
 
           <div class="fc-footer" onclick="event.stopPropagation()">
             <div class="row">
-              <button type="button" class="btn btn-sm" onclick="speakCurrentVocab(1.0)">▶ 朗讀 (正常)</button>
+              <button type="button" class="btn btn-sm" onclick="speakCurrentVocab(1.0)">▶ 朗讀</button>
               <button type="button" class="btn btn-sm" onclick="speakCurrentVocab(0.7)">慢速 0.7x</button>
             </div>
             <div class="row">
@@ -421,7 +599,7 @@
           </div>
         </div>
 
-        <div class="row-between">
+        <div class="fc-nav">
           <button type="button" class="btn" onclick="stepVocab(-1)">← 上一個</button>
           <button type="button" class="btn btn-primary" onclick="flipFlashcard()">翻看答案</button>
           <button type="button" class="btn" onclick="stepVocab(1)">下一個 →</button>
@@ -434,9 +612,9 @@
             <thead>
               <tr>
                 <th>日文</th>
-                <th>平假名 / 羅馬音</th>
+                <th>假名 / 羅馬音</th>
                 <th>中文意思</th>
-                <th>分類・詞性</th>
+                <th class="col-meta">分類・詞性</th>
                 <th style="text-align:right;">操作</th>
               </tr>
             </thead>
@@ -449,7 +627,7 @@
     <!-- TAB 2: GRAMMAR -->
     <section id="tab-grammar" class="tab-panel hidden">
       <div class="grid-grammar">
-        <div class="panel stack" style="gap:10px;">
+        <div id="grammar-list-panel" class="panel stack" style="gap:10px;">
           <div class="row-between" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
             <strong style="font-size:13px;">N5 核心句式 (<span id="grammar-count">0</span>)</strong>
             <button type="button" class="btn btn-sm btn-primary" onclick="startGrammarQuickQuiz()">句式測驗 →</button>
@@ -506,7 +684,7 @@
             </select>
           </div>
           <div class="field" style="justify-content:flex-end;">
-            <button type="button" class="btn btn-primary" style="padding:10px 16px;" onclick="startQuiz()">開始測驗</button>
+            <button type="button" class="btn btn-primary" style="padding:11px 16px; min-height:44px;" onclick="startQuiz()">開始測驗</button>
           </div>
         </div>
       </div>
@@ -525,9 +703,9 @@
         <div class="progress-track"><div id="quiz-progress-bar" class="progress-fill" style="width:10%;"></div></div>
         <div id="quiz-question-box"></div>
         <div id="quiz-feedback" class="feedback hidden"></div>
-        <div class="row-between">
+        <div class="row-between quiz-actions">
           <button id="quiz-hint-btn" type="button" class="btn btn-sm" onclick="showQuizHint()">提示一下</button>
-          <div class="row">
+          <div class="row quiz-primary-wrap">
             <button id="quiz-submit-btn" type="button" class="btn btn-primary" onclick="submitCurrentAnswer()">提交答案</button>
             <button id="quiz-next-btn" type="button" class="btn btn-primary hidden" onclick="nextQuizQuestion()">下一題 →</button>
           </div>
@@ -541,9 +719,9 @@
     <section id="tab-speech" class="tab-panel hidden stack">
       <div class="panel stack" style="gap:12px;">
         <div class="row-between">
-          <div>
+          <div style="min-width:0;">
             <h2 style="margin:0 0 4px; font-size:15px;">語音引擎與發音測試（預留桌面版 SAPI / ASR 接口）</h2>
-            <p class="subtitle">本機開 Edge / Chrome 即刻試用到瀏覽器日文 TTS 及咪高峰 ASR；將來封裝為 Windows 桌面版時，注入 <code>window.DESKTOP_SPEECH_API</code> 即可切換至原生 SAPI 或離線 Whisper。</p>
+            <p class="subtitle">手機／電腦開 Chrome 或 Edge 可試用瀏覽器日文 TTS 及咪高峰 ASR；將來封裝為 Windows 桌面版時，注入 <code>window.DESKTOP_SPEECH_API</code> 即可切換至原生 SAPI 或離線 Whisper。</p>
           </div>
           <span id="speech-adapter-pill" class="tag">adapter: web-speech</span>
         </div>
@@ -572,11 +750,11 @@
           <button type="button" class="btn btn-sm" onclick="pickRandomSpeechPrompt()">換下一句 ↻</button>
         </div>
 
-        <div id="speech-prompt-card" class="example-box" style="max-width:none; margin:0; text-align:center; padding:22px;"></div>
+        <div id="speech-prompt-card" class="example-box" style="max-width:none; margin:0; text-align:center; padding:20px 14px;"></div>
 
-        <div class="row" style="justify-content:center;">
+        <div class="row speech-controls" style="justify-content:center;">
           <button type="button" class="btn" onclick="playSpeechPrompt(1.0)">▶ 聽示範發音</button>
-          <button type="button" class="btn" onclick="playSpeechPrompt(0.7)">慢速示範 0.7x</button>
+          <button type="button" class="btn" onclick="playSpeechPrompt(0.7)">慢速 0.7x</button>
           <button id="btn-asr-record" type="button" class="btn btn-primary" onclick="toggleASRRecording()">● 開始錄音跟讀 (ASR)</button>
         </div>
 
@@ -586,8 +764,8 @@
             <span id="asr-status-text" class="muted">待命中</span>
           </div>
           <div id="asr-transcript-display" class="muted">按下「開始錄音跟讀」，讀出上方日文，系統會即時比對文字與假名相似度。</div>
-          <div class="row" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
-            <input id="asr-sim-input" type="text" style="flex:1; min-width:200px;" placeholder="無咪高峰時可喺度輸入文字模擬 ASR 比對評分..." />
+          <div class="row sim-row" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <input id="asr-sim-input" type="text" class="sim-input" placeholder="無咪高峰時可喺度輸入文字模擬 ASR 比對評分..." />
             <button type="button" class="btn btn-sm" onclick="evaluateSimulatedASR()">測試比對邏輯</button>
           </div>
         </div>
@@ -1173,7 +1351,7 @@
           <td><strong>${escapeHtml(v.kanji)}</strong> ${state.masteredIds.includes(v.id) ? `<span class="text-ok">✓</span>` : ""}</td>
           <td><div>${escapeHtml(v.kana)}</div><div class="muted" style="font-size:12px;">${escapeHtml(v.romaji)}</div></td>
           <td>${escapeHtml(v.meaning)}</td>
-          <td class="muted" style="font-size:12px;">${escapeHtml(v.category)} · ${escapeHtml(v.pos)}</td>
+          <td class="muted col-meta" style="font-size:12px;">${escapeHtml(v.category)} · ${escapeHtml(v.pos)}</td>
           <td style="text-align:right; white-space:nowrap;">
             <button type="button" class="btn btn-sm" onclick="SpeechBridge.speak('${escapeJs(v.kana)}')">▶</button>
             <button type="button" class="btn btn-sm" onclick="jumpToVocabCard(${idx})">詞卡</button>
@@ -1194,26 +1372,31 @@
     function renderGrammarSection() {
       document.getElementById("grammar-count").textContent = String(state.grammar.length);
       document.getElementById("grammar-list").innerHTML = state.grammar.map(g => `
-        <button type="button" class="grammar-item ${g.id === state.selectedGrammarId ? "active" : ""}" onclick="selectGrammar('${g.id}')">
+        <button type="button" class="grammar-item ${g.id === state.selectedGrammarId ? "active" : ""}" onclick="selectGrammar('${g.id}', true)">
           <div style="font-weight:700; font-size:14px;">${escapeHtml(g.pattern)}</div>
           <div class="muted" style="font-size:12px;">${escapeHtml(g.title)}</div>
         </button>
       `).join("");
 
-      const cur = state.grammar.find(g => g.id === state.selectedGrammarId) || state.grammar[0];
+      const curIdx = Math.max(0, state.grammar.findIndex(g => g.id === state.selectedGrammarId));
+      const cur = state.grammar[curIdx];
       if (!cur) return;
       document.getElementById("grammar-detail").innerHTML = `
+        <div class="row-between mobile-only" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
+          <button type="button" class="btn btn-sm" onclick="closeGrammarMobileDetail()">← 返回句式目錄</button>
+          <span class="muted" style="font-size:12px;">${curIdx + 1} / ${state.grammar.length}</span>
+        </div>
         <div class="row-between" style="padding-bottom:12px; border-bottom:1px solid var(--border);">
-          <div>
+          <div style="min-width:0;">
             <span class="tag">N5 核心文法</span>
-            <h2 style="margin:6px 0 2px; font-size:22px;">${escapeHtml(cur.pattern)}</h2>
+            <h2 style="margin:6px 0 2px; font-size:clamp(18px, 5vw, 22px);">${escapeHtml(cur.pattern)}</h2>
             <div class="muted">${escapeHtml(cur.title)}</div>
           </div>
           <button type="button" class="btn btn-sm" onclick="practiceGrammarSpeech('${cur.id}')">例句跟讀 →</button>
         </div>
         <div class="example-box" style="max-width:none; margin:0;">
           <div class="muted" style="font-size:12px; margin-bottom:4px;">句型結構</div>
-          <div style="font-family:monospace; font-weight:700; color:var(--primary);">${escapeHtml(cur.structure)}</div>
+          <div style="font-family:monospace; font-weight:700; color:var(--primary); overflow-wrap:anywhere;">${escapeHtml(cur.structure)}</div>
         </div>
         <div>
           <div class="muted" style="font-size:12px; font-weight:600;">用法說明</div>
@@ -1224,7 +1407,7 @@
           <div class="muted" style="font-size:12px; font-weight:600;">實用例句</div>
           ${cur.examples.map(ex => `
             <div class="example-box row-between" style="max-width:none; margin:0;">
-              <div>
+              <div style="min-width:0; flex:1;">
                 <div style="font-weight:600;">${escapeHtml(ex.jp)}</div>
                 <div class="muted" style="font-size:12px;">${escapeHtml(ex.kana)}</div>
                 <div class="muted" style="font-size:12px;">${escapeHtml(ex.zh)}</div>
@@ -1233,10 +1416,29 @@
             </div>
           `).join("")}
         </div>
+        <div class="row-between mobile-only" style="padding-top:8px; border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-sm" onclick="stepGrammar(-1)">← 上一條</button>
+          <button type="button" class="btn btn-sm" onclick="stepGrammar(1)">下一條 →</button>
+        </div>
       `;
     }
 
-    function selectGrammar(id) { state.selectedGrammarId = id; renderGrammarSection(); }
+    function selectGrammar(id, openMobile) {
+      state.selectedGrammarId = id;
+      if (openMobile) {
+        document.getElementById("tab-grammar").classList.add("mobile-detail-open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      renderGrammarSection();
+    }
+    function closeGrammarMobileDetail() {
+      document.getElementById("tab-grammar").classList.remove("mobile-detail-open");
+    }
+    function stepGrammar(delta) {
+      const idx = Math.max(0, state.grammar.findIndex(g => g.id === state.selectedGrammarId));
+      const next = state.grammar[(idx + delta + state.grammar.length) % state.grammar.length];
+      if (next) selectGrammar(next.id, true);
+    }
     function practiceGrammarSpeech(id) {
       const g = state.grammar.find(x => x.id === id);
       if (!g || !g.examples.length) return;
@@ -1738,6 +1940,34 @@
       else if (e.code === "ArrowRight") stepVocab(1);
       else if (e.code === "ArrowLeft") stepVocab(-1);
     });
+
+    // Touch swipe left/right on flashcard for mobile
+    (function setupFlashcardSwipe() {
+      const card = document.getElementById("flashcard");
+      if (!card) return;
+      let startX = 0, startY = 0, swiped = false;
+      card.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        swiped = false;
+      }, { passive: true });
+      card.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          swiped = true;
+          stepVocab(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+      card.addEventListener("click", (e) => {
+        if (swiped) {
+          e.stopImmediatePropagation();
+          swiped = false;
+        }
+      }, true);
+    })();
 
     initTheme();
     loadState();
